@@ -1,0 +1,17 @@
+# Material interno de checagem (não faz parte do site)
+auditoria/
+
+# Segredos
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.vscode/
+.idea/

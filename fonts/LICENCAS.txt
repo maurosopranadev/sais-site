@@ -1,0 +1,2 @@
+Outfit e DM Sans: fontes do Google Fonts, licenciadas sob a SIL Open Font License 1.1 (https://openfontlicense.org), que permite uso e redistribuição, inclusive comercial.
+Arquivos: subconjunto latino em formato woff2, baixados de fonts.gstatic.com em 2026-12-09.
