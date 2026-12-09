@@ -9,16 +9,21 @@ wrangler.jsonc       configuração do Worker (nome, pasta pública, rota /api/*
 src/worker.js        ponto de entrada: /api/contato vai para o formulário, o resto para public/
 src/contato.js       valida o formulário e envia o e-mail pelo Resend
 public/              tudo o que vai ao ar
-  index.html         página principal
+  index.html         página principal (HTML puro, sem framework)
   privacidade.html   política de privacidade
   404.html           página de erro
-  _runtime/          React e suporte que montam a página principal
+  css/site.css       estilos da página principal
   css/fonts.css      fontes hospedadas no próprio site
-  fonts/             Outfit e DM Sans (latin, woff2) e a nota de licença
+  fonts/             Archivo e IBM Plex Mono (latin, woff2) e a nota de licença
+  js/app.js          animações, seções interativas e envio do formulário
   js/origem.js       origem do contato (UTMs) para a mensagem do WhatsApp
-  assets/            logo em WebP
+  assets/            logo e foto em WebP
+  _headers           headers de segurança (CSP etc.) e cache, lidos pela Cloudflare
+  robots.txt
   favicon.ico, favicon-32.png, apple-touch-icon.png
 ```
+
+O `_headers` define uma política de segurança (CSP) que só aceita script do próprio site. Por isso o JavaScript fica em `js/app.js`, nunca inline no HTML. Se um dia entrar fonte, imagem ou script de outro domínio, a CSP precisa ser ajustada.
 
 Só o conteúdo de `public/` é publicado. Código do servidor e documentação ficam fora.
 
@@ -38,5 +43,5 @@ python -I -m http.server 8000
 ## Antes de divulgar
 
 - Configurar as duas variáveis secretas no Worker e fazer um envio real de teste.
-- Criar `robots.txt` e `sitemap.xml` em `public/` com o endereço final.
-- Configurar headers de segurança (`public/_headers`) e a regra de limite de envios em `/api/contato`.
+- Criar `sitemap.xml`, o `canonical` e as tags `og:url` e `og:image` quando o endereço final estiver definido.
+- Criar a regra de limite de envios (WAF da Cloudflare) para `/api/contato`.

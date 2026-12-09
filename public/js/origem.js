@@ -30,7 +30,7 @@
       var t = u.searchParams.get('text') || '';
       if (t.indexOf('(origem:') === -1) {
         u.searchParams.set('text', t + ' (origem: ' + origem() + ')');
-        el.setAttribute('href', u.toString());
+        el.setAttribute('href', u.toString().replace(/\+/g, '%20'));
       }
     } catch (e) {}
   }

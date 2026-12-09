@@ -19,7 +19,11 @@ const TAMANHO_MAXIMO = 8 * 1024;
 const json = (status, corpo) =>
   new Response(JSON.stringify(corpo), {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff'
+    }
   });
 
 // Tira caracteres de controle e espaços repetidos de campos de uma linha.
@@ -37,12 +41,19 @@ const TELEFONE = /^[0-9+()\-.\s]{8,25}$/;
 export async function tratarContato(request, env) {
   // Só aceita envios vindos do próprio site.
   const origem = request.headers.get('Origin');
-  if (origem && new URL(origem).host !== new URL(request.url).host) {
-    return json(403, { ok: false });
+  if (origem) {
+    let mesmoSite = false;
+    try {
+      mesmoSite = new URL(origem).host === new URL(request.url).host;
+    } catch {
+      mesmoSite = false; // Origin "null" ou inválido
+    }
+    if (!mesmoSite) return json(403, { ok: false });
   }
   if (!(request.headers.get('Content-Type') || '').includes('application/json')) {
     return json(415, { ok: false });
   }
+  if (Number(request.headers.get('Content-Length')) > TAMANHO_MAXIMO) return json(413, { ok: false });
 
   let texto;
   try {
@@ -60,19 +71,21 @@ export async function tratarContato(request, env) {
   }
   if (!dados || typeof dados !== 'object' || Array.isArray(dados)) return json(400, { ok: false });
 
+  // Campo isca ("website"): humanos não veem nem preenchem. Responde como se tivesse enviado, sem enviar.
+  if (typeof dados.website === 'string' && dados.website.trim()) return json(200, { ok: true });
+
   const nome = umaLinha(dados.nome);
   const email = umaLinha(dados.email);
   const telefone = umaLinha(dados.telefone);
   const tipo = umaLinha(dados.tipo);
   const mensagem = textoLivre(dados.mensagem);
-  const origemContato = umaLinha(dados.origem) || 'site';
+  const origemContato = umaLinha(dados.origem).slice(0, LIMITES.origem) || 'site'; // corta em vez de recusar
 
   if (!nome || nome.length > LIMITES.nome) return json(422, { ok: false, campo: 'nome' });
   if (!EMAIL.test(email) || email.length > LIMITES.email) return json(422, { ok: false, campo: 'email' });
   if (telefone && !TELEFONE.test(telefone)) return json(422, { ok: false, campo: 'telefone' });
   if (!TIPOS.includes(tipo)) return json(422, { ok: false, campo: 'tipo' });
   if (!mensagem || mensagem.length > LIMITES.mensagem) return json(422, { ok: false, campo: 'mensagem' });
-  if (origemContato.length > LIMITES.origem) return json(422, { ok: false, campo: 'origem' });
 
   if (!env.RESEND_API_KEY || !env.DESTINO_EMAIL) return json(500, { ok: false });
 

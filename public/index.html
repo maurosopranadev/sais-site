@@ -2,504 +2,370 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Soprana AI Solutions | Ensino e soluções em IA</title>
 <meta name="description" content="Ensino, consultoria e soluções em IA sob medida para pequenos negócios, online ou presencial, em linguagem simples e com atenção humana. Conte o seu caso.">
-<meta name="theme-color" content="#011130">
+<meta name="theme-color" content="#02061a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Soprana AI Solutions">
 <meta property="og:title" content="Soprana AI Solutions | Ensino e soluções em IA">
 <meta property="og:description" content="Ensino, consultoria e soluções em IA sob medida para pequenos negócios, online ou presencial, em linguagem simples e com atenção humana. Conte o seu caso.">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="./favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="preload" href="./fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./css/fonts.css">
-<script src="./_runtime/react.js" defer></script>
-<script src="./_runtime/react-dom.js" defer></script>
-<script src="./_runtime/support.js" defer></script>
-<script src="./js/origem.js" defer></script>
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/site.css">
+<noscript><style>#intro{display:none}.hero-el,.reveal{opacity:1;transform:none}</style></noscript>
 </head>
-<body>
-<x-dc>
-<helmet>
-<style>
-body{margin:0;background:#fff}
-h1,h2,h3,p,ul{margin:0}
-a{color:inherit;text-decoration:none}
-a.btn:hover,button.btn:hover{filter:brightness(1.12)}
-a.nav:hover{color:#0166FD}
-:focus-visible{outline:3px solid #0166FD;outline-offset:3px}
-input,select,textarea,button{font:inherit}
-input:focus,select:focus,textarea:focus{outline:3px solid #0166FD;outline-offset:0;border-color:#0166FD}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-@media (max-width:720px){.nav-link{display:none!important}.logo-head{height:48px!important}}
-details.termo{border:1px solid #D5DFEC;border-radius:14px;background:#fff}
-details.termo[open]{background:#F3F7FC}
-details.termo summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;box-sizing:border-box;padding:12px 20px;font-weight:700;font-size:17px}
-details.termo summary::-webkit-details-marker{display:none}
-details.termo summary::after{content:"+";font-size:26px;font-weight:500;line-height:1;color:#0166FD}
-details.termo[open] summary::after{content:"\2212"}
-.termo-corpo{display:flex;flex-direction:column;gap:20px;padding:4px 20px 24px}
-</style>
-</helmet>
-<div style="font-family:'DM Sans',system-ui,sans-serif;color:#011130;background:#fff;line-height:1.55;font-size:17px">
+<body data-env="inicio">
 
-<!-- Cabeçalho -->
-<header style="max-width:1200px;margin:0 auto;padding:16px 32px;box-sizing:border-box;width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
-  <a href="#topo" aria-label="Soprana AI Solutions, início" style="display:flex;align-items:center">
-    <img class="logo-head" src="./assets/logo-420.webp" srcset="./assets/logo-280.webp 280w, ./assets/logo-420.webp 420w" sizes="142px" width="142" height="68" decoding="async" fetchpriority="high" alt="Soprana AI Solutions" style="height:68px;width:auto;display:block">
-  </a>
-  <nav aria-label="Principal" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px">
-    <a class="nav nav-link" href="#servicos" style="padding:12px 10px;font-weight:500;font-size:16px">Serviços</a>
-    <a class="nav nav-link" href="#principio" style="padding:12px 10px;font-weight:500;font-size:16px">Nosso jeito</a>
-    <a class="nav nav-link" href="#conceitos" style="padding:12px 10px;font-weight:500;font-size:16px">IA sem mistério</a>
-    <a class="nav nav-link" href="#quem-sou" style="padding:12px 10px;font-weight:500;font-size:16px">Quem sou eu</a>
-    <a class="btn" href="#contato" style="padding:12px 22px;border-radius:999px;background:#0166FD;color:#fff;font-weight:700;font-size:16px">Falar comigo</a>
-  </nav>
-</header>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="ambient" aria-hidden="true"></div>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-<!-- Hero -->
-<section id="topo" style="max-width:1200px;margin:0 auto;padding:56px 32px 96px;box-sizing:border-box;width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:56px">
-  <div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:28px">
-    <p style="font-weight:700;font-size:14px;letter-spacing:0.12em;text-transform:uppercase;color:#0166FD">Consultoria e soluções em inteligência artificial</p>
-    <h1 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:clamp(40px,6vw,66px);line-height:1.04;letter-spacing:-0.025em;text-wrap:balance">Inteligência artificial do tamanho certo para o seu problema.</h1>
-    <p style="font-size:20px;line-height:1.55;color:#44526F;max-width:560px">Ajudo pessoas e empresas a entender, escolher e usar IA com clareza. Sem jargão, sem complicação e sem pagar por tecnologia que você não precisa.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:12px">
-      <a class="btn" href="#contato" style="padding:16px 28px;border-radius:999px;background:#0166FD;color:#fff;font-weight:700;font-size:17px">Conte o seu problema</a>
-      <a class="btn" href="#conceitos" style="padding:14px 26px;border-radius:999px;border:2px solid #011130;color:#011130;font-weight:700;font-size:17px">Entender o que é IA</a>
+<!-- ABERTURA -->
+<div id="intro" role="presentation">
+  <div class="intro-stage" id="intro-stage">
+    <div class="intro-ring" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="96" stroke="rgba(18,203,242,.25)" stroke-width="1"/><circle cx="100" cy="100" r="96" stroke="#12cbf2" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="130 476"/><circle cx="100" cy="100" r="84" stroke="rgba(1,102,253,.4)" stroke-width="1" stroke-dasharray="4 9"/></svg>
+    </div>
+    <div class="intro-ring2" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="96" stroke="rgba(1,102,253,.35)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="70 533"/></svg>
+    </div>
+    <div class="intro-logo"><img src="/assets/logo-840.webp" alt="SAIS — Soprana AI Solutions" width="840" height="422" fetchpriority="high"></div>
+  </div>
+  <p class="intro-tag">Soprana AI Solutions</p>
+  <button id="skip-intro" type="button">Pular →</button>
+</div>
+
+<!-- NAVEGAÇÃO EM PÍLULA -->
+<nav class="pill-nav" aria-label="Principal">
+  <a class="brand-chip" href="#inicio" data-nav aria-label="SAIS, início"><img src="/assets/logo-280.webp" alt="" width="280" height="141"></a>
+  <a href="#inicio" data-nav class="on">Início</a>
+  <a href="#principio" data-nav class="hide-mobile">Princípio</a>
+  <a href="#servicos" data-nav>Serviços</a>
+  <a href="#processo" data-nav class="hide-mobile">Processo</a>
+  <a href="#quem-sou" data-nav class="hide-mobile">Quem sou eu</a>
+  <a href="#conceitos" data-nav class="hide-mobile">Conceitos</a>
+  <a href="#contato" data-nav>Contato</a>
+  <button type="button" class="only-mobile" id="menu-btn" aria-expanded="false" aria-controls="menu-sheet">Mais +</button>
+</nav>
+<div class="menu-sheet" id="menu-sheet">
+  <a href="#principio" data-nav><span>02</span>Princípio</a>
+  <a href="#processo" data-nav><span>04</span>Processo</a>
+  <a href="#quem-sou" data-nav><span>05</span>Quem sou eu</a>
+  <a href="#conceitos" data-nav><span>06</span>Conceitos</a>
+</div>
+
+<main id="conteudo">
+<!-- HERO -->
+<section class="hero" id="inicio" data-env="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="label hero-el" style="--i:0">Consultoria e soluções em inteligência artificial</p>
+      <h1>
+        <span class="hero-el" style="--i:1;display:block">Inteligência</span>
+        <span class="thin hero-el" style="--i:2">Artificial</span>
+        <span class="grad hero-el" style="--i:3">do tamanho certo</span>
+      </h1>
+      <p class="sub hero-el" style="--i:4">…para o seu problema. Ajudo pessoas e empresas a entender, escolher e usar IA com clareza. <strong>Sem jargão, sem complicação</strong> e sem pagar por tecnologia que você não precisa.</p>
+      <div class="hero-ctas hero-el" style="--i:5">
+        <a class="btn" href="#contato" data-nav>Conte o seu problema <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="#conceitos" data-nav>Entender o que é IA</a>
+      </div>
+      <p class="hero-note hero-el" style="--i:6"><strong>Começamos pelo mais simples.</strong> Só avançamos quando faz diferença de verdade.</p>
+    </div>
+    <div class="hero-orbit hero-el" style="--i:3" aria-hidden="true">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <div class="core"></div>
+      <div class="sat s1"></div><div class="sat s2"></div>
+      <p class="orbit-tag">SAIS // SISTEMA ATIVO</p>
     </div>
   </div>
-  <div style="flex:1 1 380px;min-width:0;box-sizing:border-box;background:#F3F7FC;border:1px solid #D5DFEC;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:24px">
-    <div style="display:flex;flex-direction:column;gap:4px">
-      <h2 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:22px;letter-spacing:-0.01em">Do simples ao complexo</h2>
-      <p style="font-size:15px;color:#44526F">Cada degrau custa mais e dá mais trabalho. Começamos pelo de baixo.</p>
+</section>
+
+<!-- DEGRAUS -->
+<section class="ladder-sec" id="degraus" data-env="inicio">
+  <div class="wrap">
+    <div class="ladder-head reveal">
+      <div>
+        <p class="label">01 // A escada da IA</p>
+        <h2>Do simples ao complexo</h2>
+      </div>
+      <p class="lead" style="margin:0">Cada degrau custa mais e dá mais trabalho. <strong>Começamos pelo de baixo.</strong> Toque num degrau para ver o que ele resolve.</p>
     </div>
-    <div style="display:flex;flex-direction:column;gap:0">
-      <div style="display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:18px 0;border-top:1px solid #D5DFEC">
-        <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
-          <p style="font-weight:700;font-size:17px">Pedir melhor a uma ferramenta pronta</p>
-          <p style="font-size:15px;color:#44526F">Um bom pedido, numa ferramenta que você já tem.</p>
-          <p style="align-self:flex-start;font-size:13px;font-weight:700;background:#D3F5FD;padding:3px 10px;border-radius:999px">Muitas vezes basta aqui</p>
-        </div>
-        <div aria-hidden="true" style="display:flex;gap:3px;padding-top:9px;flex:none"><div style="width:14px;height:6px;border-radius:2px;background:#0166FD"></div><div style="width:14px;height:6px;border-radius:2px;background:#C4D1E3"></div><div style="width:14px;height:6px;border-radius:2px;background:#C4D1E3"></div><div style="width:14px;height:6px;border-radius:2px;background:#C4D1E3"></div></div>
-      </div>
-      <div style="display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:18px 0;border-top:1px solid #D5DFEC">
-        <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
-          <p style="font-weight:700;font-size:17px">Automatizar uma tarefa repetitiva</p>
-          <p style="font-size:15px;color:#44526F">Conectar ferramentas para o trabalho acontecer sozinho.</p>
-        </div>
-        <div aria-hidden="true" style="display:flex;gap:3px;padding-top:9px;flex:none"><div style="width:14px;height:6px;border-radius:2px;background:#0166FD"></div><div style="width:14px;height:6px;border-radius:2px;background:#0166FD"></div><div style="width:14px;height:6px;border-radius:2px;background:#C4D1E3"></div><div style="width:14px;height:6px;border-radius:2px;background:#C4D1E3"></div></div>
-      </div>
-      <div style="display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:18px 0;border-top:1px solid #D5DFEC">
-        <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
-          <p style="font-weight:700;font-size:17px">Chatbot ou assistente com seus documentos</p>
-          <p style="font-size:15px;color:#44526F">Responde clientes ou equipe com o que a empresa sabe.</p>
-        </div>
-        <div aria-hidden="true" style="display:flex;gap:3px;padding-top:9px;flex:none"><div style="width:14px;height:6px;border-radius:2px;background:#0166FD"></div><div style="width:14px;height:6px;border-radius:2px;background:#0166FD"></div><div style="width:14px;height:6px;border-radius:2px;background:#0166FD"></div><div style="width:14px;height:6px;border-radius:2px;background:#C4D1E3"></div></div>
-      </div>
-      <div style="display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:18px 0 0;border-top:1px solid #D5DFEC">
-        <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
-          <p style="font-weight:700;font-size:17px">Agente de IA</p>
-          <p style="font-size:15px;color:#44526F">Executa tarefas em várias etapas, tomando decisões pelo caminho.</p>
-        </div>
-        <div aria-hidden="true" style="display:flex;gap:3px;padding-top:9px;flex:none"><div style="width:14px;height:6px;border-radius:2px;background:#0166FD"></div><div style="width:14px;height:6px;border-radius:2px;background:#0166FD"></div><div style="width:14px;height:6px;border-radius:2px;background:#0166FD"></div><div style="width:14px;height:6px;border-radius:2px;background:#0166FD"></div></div>
+    <div class="ladder" id="ladder"></div>
+    <div class="rung-panel" id="rung-panel" aria-live="polite">
+      <p class="label" id="rung-kicker">Degrau 01</p>
+      <h3 id="rung-title"></h3>
+      <p id="rung-desc"></p>
+      <p class="ex"><b>Na prática</b><span id="rung-ex"></span></p>
+      <div class="row">
+        <button class="btn" type="button" id="rung-cta">É o meu caso <span class="arr">→</span></button>
+        <span class="tag" id="rung-tag" hidden></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Princípio -->
-<section id="principio" style="background:#011130;color:#fff">
-  <div style="max-width:1200px;margin:0 auto;padding:96px 32px;box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:56px">
-    <div style="display:flex;flex-direction:column;gap:20px;max-width:760px">
-      <p style="font-weight:700;font-size:14px;letter-spacing:0.12em;text-transform:uppercase;color:#12CBF2">Nosso jeito de trabalhar</p>
-      <h2 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:clamp(32px,4.4vw,46px);line-height:1.1;letter-spacing:-0.02em;text-wrap:balance">A solução mais complexa quase nunca é a melhor.</h2>
-      <p style="font-size:19px;color:#B9C6DE;max-width:640px">Muita gente chega querendo um agente de IA quando precisava de uma ferramenta pronta e uma boa orientação. Meu trabalho é encontrar o caminho mais simples que resolve de verdade.</p>
+<!-- PRINCÍPIO -->
+<section id="principio" data-env="principio">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label">02 // Nosso jeito de trabalhar</p>
+      <h2>A solução mais complexa quase nunca é a melhor.</h2>
+      <p class="lead" style="margin-top:20px">Muita gente chega querendo um agente de IA quando precisava de uma ferramenta pronta e uma boa orientação. <strong>Meu trabalho é encontrar o caminho mais simples que resolve de verdade.</strong></p>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:40px">
-      <div style="flex:1 1 260px;min-width:0;border-top:2px solid #12CBF2;padding-top:20px;display:flex;flex-direction:column;gap:10px">
-        <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:22px">Começo pelo problema</h3>
-        <p style="color:#B9C6DE">Antes de falar de tecnologia, entendo o que está travando ou tomando tempo no seu dia a dia.</p>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <p class="n">/ 01</p>
+        <h3>Começo pelo problema</h3>
+        <p>Antes de falar de tecnologia, entendo o que está travando ou tomando tempo no seu dia a dia.</p>
       </div>
-      <div style="flex:1 1 260px;min-width:0;border-top:2px solid #12CBF2;padding-top:20px;display:flex;flex-direction:column;gap:10px">
-        <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:22px">Escolho o mais simples que funciona</h3>
-        <p style="color:#B9C6DE">Se uma ferramenta pronta resolve, eu digo. Só proponho algo sob medida quando isso faz diferença.</p>
+      <div class="pillar reveal">
+        <p class="n">/ 02</p>
+        <h3>Escolho o mais simples que funciona</h3>
+        <p>Se uma ferramenta pronta resolve, eu digo. Só proponho algo sob medida quando isso faz diferença.</p>
       </div>
-      <div style="flex:1 1 260px;min-width:0;border-top:2px solid #12CBF2;padding-top:20px;display:flex;flex-direction:column;gap:10px">
-        <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:22px">Você entende o que recebe</h3>
-        <p style="color:#B9C6DE">Explico cada decisão em linguagem clara, para que você tenha autonomia e não dependa de ninguém.</p>
+      <div class="pillar reveal">
+        <p class="n">/ 03</p>
+        <h3>Você entende o que recebe</h3>
+        <p>Explico cada decisão em linguagem clara, para que você tenha autonomia e não dependa de ninguém.</p>
+      </div>
+    </div>
+    <p style="margin-top:36px" class="reveal"><a class="btn" href="#servicos" data-nav>Ver como posso ajudar <span class="arr">→</span></a></p>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" data-env="servicos">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <div>
+        <p class="label">03 // Serviços</p>
+        <h2>Como posso ajudar você</h2>
+        <p class="lead" style="margin-top:14px">Do primeiro contato com a IA até soluções feitas sob medida para o seu negócio.</p>
+      </div>
+      <p class="side"><strong>Um ponto de partida, não um pacote fechado.</strong> A gente conversa primeiro e só depois define o que vale a pena construir. Toque num cartão para ver na prática.</p>
+    </div>
+    <div class="services-grid" id="services-grid"></div>
+    <div class="service-panel" id="service-panel" aria-live="polite">
+      <p class="label" id="svc-kicker">Serviço 01</p>
+      <h3 id="svc-title"></h3>
+      <p id="svc-desc"></p>
+      <p class="ex"><b>Na prática</b><span id="svc-ex"></span></p>
+      <div class="row">
+        <button class="btn" type="button" id="svc-cta">Quero ajuda com isso <span class="arr">→</span></button>
+        <button class="btn btn--ghost" type="button" id="svc-close">Fechar</button>
+      </div>
+    </div>
+    <p class="lead reveal" style="margin-top:34px">Não sabe qual dessas serve para você? Esse é exatamente o ponto de partida.</p>
+    <p style="margin-top:16px" class="reveal"><a class="btn" href="#contato" data-nav>Conte o seu caso <span class="arr">→</span></a></p>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="processo" data-env="processo">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label">04 // Passo a passo</p>
+      <h2>Como funciona</h2>
+      <p class="lead" style="margin-top:14px">Quatro passos, sem mistério. Use as abas ou os botões para avançar.</p>
+    </div>
+    <div class="stepper reveal" style="margin-top:36px">
+      <div class="stepper-top" role="tablist" aria-label="Passos do processo" id="step-tabs"></div>
+      <div class="step-progress" aria-hidden="true"><i id="step-bar"></i></div>
+      <div class="step-body" id="step-body">
+        <p class="label" id="step-kicker">Passo 1 de 4</p>
+        <h3 id="step-title"></h3>
+        <p id="step-desc"></p>
+      </div>
+      <div class="stepper-nav">
+        <button type="button" id="step-prev">← Voltar</button>
+        <button type="button" class="next" id="step-next">Avançar →</button>
+      </div>
+    </div>
+    <p style="margin-top:30px" class="reveal"><a class="btn" href="#contato" data-nav>Começar pela conversa inicial <span class="arr">→</span></a></p>
+  </div>
+</section>
+
+<!-- QUEM SOU EU -->
+<section id="quem-sou" data-env="quem">
+  <div class="wrap about-grid">
+    <div class="photo-card reveal">
+      <div class="photo-frame">
+        <img src="/assets/mauro-730.webp" srcset="/assets/mauro-480.webp 480w, /assets/mauro-730.webp 730w" sizes="(max-width:1020px) 430px, 480px" alt="Mauro Soprana, de camisa branca, em fundo escuro" width="730" height="895" loading="lazy" decoding="async">
+      </div>
+      <div class="photo-caption">
+        <strong>Mauro Soprana</strong>
+        <span>Python Backend · Founder Engineer, Karpogeo · Inglês avançado</span>
+      </div>
+    </div>
+    <div>
+      <div class="reveal">
+        <p class="label">05 // Por trás da Soprana AI Solutions</p>
+        <h2>Quem sou eu</h2>
+        <p class="about-lead">Eu vim de fora desse mundo. Sei como é olhar para a inteligência artificial e sentir que ela é coisa de outra pessoa.</p>
+      </div>
+      <div class="about-block reveal">
+        <h3>A ideia</h3>
+        <p>A Soprana AI Solutions nasceu de uma ideia simples: levar tecnologia e modernização para quem ainda não tem acesso a isso. Pessoas físicas, empresas, autônomos. Todo mundo que pode ganhar com essas ferramentas.</p>
+      </div>
+      <div class="about-block reveal">
+        <h3>Para quem é</h3>
+        <p>Mas existe uma parte da ideia que pesa mais para mim. Muita gente precisa de IA e não sabe por onde começar. Falta tempo, falta paciência, ou a pessoa simplesmente não quer virar estudiosa do assunto. Ela só quer saber usar, para não ficar para trás. E isso é totalmente válido.</p>
+      </div>
+      <div class="about-block reveal">
+        <h3>Onde estou agora</h3>
+        <p>A Soprana existe para essa pessoa. Tiro dúvidas por aqui e, se fizer sentido, também presencialmente: estou aberto a consultorias e palestras, com linguagem simples e sem complicar. Para quem precisa, também ajudo a construir soluções: ouço a necessidade em detalhes, entrego e continuo refinando para que fique cada vez melhor.</p>
+        <p>É um sonho que estou construindo, e ainda estou no começo do caminho. Mas quero construir isso junto com você.</p>
+      </div>
+      <div class="about-cta reveal">
+        <a class="btn" href="#contato" data-nav>Vamos conversar <span class="arr">→</span></a>
+        <p>Tem uma dúvida sobre IA, ou não sabe nem por onde começar?</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Serviços -->
-<section id="servicos" style="max-width:1200px;margin:0 auto;padding:96px 32px;box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:48px">
-  <div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
-    <p style="font-weight:700;font-size:14px;letter-spacing:0.12em;text-transform:uppercase;color:#0166FD">Serviços</p>
-    <h2 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:clamp(32px,4.4vw,46px);line-height:1.1;letter-spacing:-0.02em;text-wrap:balance">Como posso ajudar você</h2>
-    <p style="font-size:19px;color:#44526F">Do primeiro contato com a IA até soluções feitas sob medida para o seu negócio.</p>
-  </div>
-  <div style="display:flex;flex-wrap:wrap;gap:24px">
-    <article style="flex:1 1 340px;min-width:0;box-sizing:border-box;border:1px solid #D5DFEC;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
-      <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:23px;letter-spacing:-0.01em">Consultoria e orientação</h3>
-      <p style="color:#44526F">Conversamos sobre a sua rotina e identificamos onde a IA realmente ajuda, e também onde ela não ajuda.</p>
-      <p style="margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;color:#0166FD">Ponto de partida de qualquer projeto</p>
-    </article>
-    <article style="flex:1 1 340px;min-width:0;box-sizing:border-box;border:1px solid #D5DFEC;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
-      <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:23px;letter-spacing:-0.01em">Escolha e uso de ferramentas</h3>
-      <p style="color:#44526F">Existem dezenas de ferramentas de IA. Indico a que combina com a sua necessidade e ensino a usar bem.</p>
-      <p style="margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;color:#0166FD">Assistentes, texto, imagem, reuniões</p>
-    </article>
-    <article style="flex:1 1 340px;min-width:0;box-sizing:border-box;border:1px solid #D5DFEC;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
-      <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:23px;letter-spacing:-0.01em">Atendimento automático</h3>
-      <p style="color:#44526F">Um assistente que responde seus clientes pelo WhatsApp ou pelo site, a qualquer hora, com as informações do seu negócio.</p>
-      <p style="margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;color:#0166FD">Termo técnico: chatbot</p>
-    </article>
-    <article style="flex:1 1 340px;min-width:0;box-sizing:border-box;border:1px solid #D5DFEC;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
-      <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:23px;letter-spacing:-0.01em">Assistente com os seus documentos</h3>
-      <p style="color:#44526F">Uma IA que responde perguntas com base em contratos, manuais e arquivos da sua empresa, em vez de inventar respostas.</p>
-      <p style="margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;color:#0166FD">Termo técnico: RAG</p>
-    </article>
-    <article style="flex:1 1 340px;min-width:0;box-sizing:border-box;border:1px solid #D5DFEC;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
-      <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:23px;letter-spacing:-0.01em">Ajudantes que executam tarefas</h3>
-      <p style="color:#44526F">Programas que recebem um objetivo e cuidam das etapas por você: pesquisar, organizar, responder e avisar.</p>
-      <p style="margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;color:#0166FD">Termo técnico: agente de IA</p>
-    </article>
-    <article style="flex:1 1 340px;min-width:0;box-sizing:border-box;border:1px solid #D5DFEC;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
-      <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:23px;letter-spacing:-0.01em">Automação de tarefas</h3>
-      <p style="color:#44526F">Tire do seu caminho o trabalho repetitivo: planilhas, e-mails, cadastros e relatórios.</p>
-      <p style="margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;color:#0166FD">Muitas vezes a melhor resposta</p>
-    </article>
-  </div>
-  <p style="font-size:18px;color:#44526F">Não sabe qual dessas serve para você? Esse é exatamente o ponto de partida. <a href="#contato" style="color:#0166FD;font-weight:700;text-decoration:underline;text-underline-offset:4px">Conte o seu caso.</a></p>
-</section>
-
-<!-- Como funciona -->
-<section id="como-funciona" style="background:#F3F7FC">
-  <div style="max-width:1200px;margin:0 auto;padding:96px 32px;box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:48px">
-    <div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
-      <p style="font-weight:700;font-size:14px;letter-spacing:0.12em;text-transform:uppercase;color:#011130">Passo a passo</p>
-      <h2 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:clamp(32px,4.4vw,46px);line-height:1.1;letter-spacing:-0.02em;text-wrap:balance">Como funciona</h2>
+<!-- IA SEM MISTÉRIO -->
+<section id="conceitos" data-env="conceitos">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label">06 // Para quem está começando</p>
+      <h2>IA sem mistério</h2>
+      <p class="lead" style="margin-top:14px">Escolha um termo e leia a explicação em linguagem do dia a dia. Sem pressa e sem pergunta boba.</p>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:32px">
-      <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:10px">
-        <p style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:40px;line-height:1;color:#0166FD">1</p>
-        <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:21px">Conversa inicial</h3>
-        <p style="color:#44526F">Você conta o que precisa, no seu ritmo e com as suas palavras.</p>
-      </div>
-      <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:10px">
-        <p style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:40px;line-height:1;color:#0166FD">2</p>
-        <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:21px">Diagnóstico</h3>
-        <p style="color:#44526F">Analiso o cenário e aponto a opção mais simples que resolve.</p>
-      </div>
-      <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:10px">
-        <p style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:40px;line-height:1;color:#0166FD">3</p>
-        <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:21px">Proposta clara</h3>
-        <p style="color:#44526F">Você recebe o que será feito, como e por quê, sem termos técnicos desnecessários.</p>
-      </div>
-      <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:10px">
-        <p style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:40px;line-height:1;color:#0166FD">4</p>
-        <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:21px">Entrega e acompanhamento</h3>
-        <p style="color:#44526F">Coloco em prática e ensino você ou a sua equipe a usar no dia a dia.</p>
+    <div class="terms-grid">
+      <div class="terms-list" id="terms-list" role="group" aria-label="Termos de IA"></div>
+      <div class="term-panel" id="term-panel" aria-live="polite">
+        <h3 id="term-title"></h3>
+        <p class="short" id="term-short"></p>
+        <div class="term-meta">
+          <p class="plabel">Exemplo do dia a dia</p>
+          <p id="term-example"></p>
+        </div>
+        <div class="term-cols">
+          <div>
+            <p class="plabel">Quando vale a pena</p>
+            <p id="term-when"></p>
+          </div>
+          <div>
+            <p class="plabel">Quando talvez não precise</p>
+            <p id="term-not"></p>
+          </div>
+        </div>
       </div>
     </div>
+    <p style="margin-top:30px" class="reveal"><a class="btn" href="#contato" data-nav>Tirar uma dúvida comigo <span class="arr">→</span></a></p>
   </div>
 </section>
 
-<!-- Quem sou eu -->
-<section id="quem-sou" style="max-width:1200px;margin:0 auto;padding:96px 32px;box-sizing:border-box;width:100%;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
-  <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:24px">
-    <p style="font-weight:700;font-size:14px;letter-spacing:0.12em;text-transform:uppercase;color:#0166FD">Por trás da Soprana AI Solutions</p>
-    <h2 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:clamp(32px,4.4vw,46px);line-height:1.1;letter-spacing:-0.02em;text-wrap:balance">Quem sou eu</h2>
-    <p style="font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:clamp(22px,2.6vw,28px);line-height:1.3;letter-spacing:-0.01em;text-wrap:balance;max-width:460px">Eu vim de fora desse mundo. Sei como é olhar para a inteligência artificial e sentir que ela é coisa de outra pessoa.</p>
-  </div>
-  <div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:20px;font-size:18px;line-height:1.65;max-width:640px">
-    <p>A Soprana AI Solutions nasceu de uma ideia simples: levar tecnologia e modernização para quem ainda não tem acesso a isso. Pessoas físicas, empresas, autônomos. Todo mundo que pode ganhar com essas ferramentas.</p>
-    <p>Mas existe uma parte da ideia que pesa mais para mim. Muita gente precisa de IA e não sabe por onde começar. Falta tempo, falta paciência, ou a pessoa simplesmente não quer virar estudiosa do assunto. Ela só quer saber usar, para não ficar para trás. E isso é totalmente válido.</p>
-    <p>A Soprana existe para essa pessoa. Tiro dúvidas por aqui e, se fizer sentido, também presencialmente: estou aberto a consultorias e palestras, com linguagem simples e sem complicar. Para quem precisa, também ajudo a construir soluções: ouço a necessidade em detalhes, entrego e continuo refinando para que fique cada vez melhor.</p>
-    <p>É um sonho que estou construindo, e ainda estou no começo do caminho. Mas quero construir isso junto com você.</p>
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding-top:12px">
-      <a class="btn" href="#contato" style="padding:16px 28px;border-radius:999px;background:#0166FD;color:#fff;font-weight:700;font-size:17px">Vamos conversar</a>
-      <p style="font-size:16px;color:#44526F">Tem uma dúvida sobre IA, ou não sabe nem por onde começar?</p>
-    </div>
-  </div>
-</section>
-
-<!-- Conceitos -->
-<section id="conceitos" style="max-width:1200px;margin:0 auto;padding:96px 32px;box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:48px">
-  <div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
-    <p style="font-weight:700;font-size:14px;letter-spacing:0.12em;text-transform:uppercase;color:#0166FD">Para quem está começando</p>
-    <h2 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:clamp(32px,4.4vw,46px);line-height:1.1;letter-spacing:-0.02em;text-wrap:balance">IA sem mistério</h2>
-    <p style="font-size:19px;color:#44526F">Escolha um termo e leia a explicação em linguagem do dia a dia. Sem pressa e sem pergunta boba.</p>
-  </div>
-  <div role="group" aria-label="Termos" style="display:flex;flex-direction:column;gap:12px;max-width:820px">
-    <details class="termo" name="termos" open="">
-      <summary>O que é IA?</summary>
-      <div class="termo-corpo">
-        <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-0.01em">O que é inteligência artificial?</h3>
-        <p style="font-size:18px;line-height:1.6">São programas de computador capazes de fazer tarefas que normalmente exigiriam inteligência humana, como entender um texto, escrever uma resposta ou reconhecer uma imagem.</p>
-        <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #D5DFEC;padding-top:18px">
-          <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Exemplo do dia a dia</p>
-          <p>Você pede a um assistente que resuma um e-mail longo. Ele lê o texto e devolve só o essencial.</p>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:20px">
-          <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:6px">
-            <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Quando vale a pena</p>
-            <p>Quando existem tarefas com texto, imagens ou dados que tomam tempo e seguem algum padrão.</p>
-          </div>
-          <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:6px">
-            <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Quando talvez não precise</p>
-            <p>Quando uma regra simples ou uma planilha já resolve. Nem todo problema precisa de IA.</p>
-          </div>
-        </div>
-      </div>
-    </details>
-    <details class="termo" name="termos">
-      <summary>O que é chatbot?</summary>
-      <div class="termo-corpo">
-        <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-0.01em">O que é um chatbot?</h3>
-        <p style="font-size:18px;line-height:1.6">É um programa que conversa com as pessoas por mensagem, no site ou no WhatsApp, para tirar dúvidas ou fazer atendimentos.</p>
-        <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #D5DFEC;padding-top:18px">
-          <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Exemplo do dia a dia</p>
-          <p>Um cliente pergunta o horário de funcionamento às 22h e recebe a resposta na hora, sem esperar ninguém.</p>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:20px">
-          <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:6px">
-            <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Quando vale a pena</p>
-            <p>Quando muitas pessoas fazem as mesmas perguntas todos os dias.</p>
-          </div>
-          <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:6px">
-            <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Quando talvez não precise</p>
-            <p>Quando cada atendimento é muito particular e exige uma pessoa desde o início, ou quando uma página de perguntas frequentes já basta.</p>
-          </div>
-        </div>
-      </div>
-    </details>
-    <details class="termo" name="termos">
-      <summary>O que é RAG?</summary>
-      <div class="termo-corpo">
-        <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-0.01em">O que é RAG?</h3>
-        <p style="font-size:18px;line-height:1.6">É a sigla, em inglês, para geração aumentada por recuperação de informações. Antes de responder, a IA consulta os seus documentos e usa o que encontrou na resposta.</p>
-        <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #D5DFEC;padding-top:18px">
-          <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Exemplo do dia a dia</p>
-          <p>Um funcionário pergunta quantos dias de férias o contrato prevê. A IA busca no documento da empresa e responde com base nele.</p>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:20px">
-          <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:6px">
-            <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Quando vale a pena</p>
-            <p>Quando a IA precisa responder com informações específicas do seu negócio, que ela não conhece por conta própria.</p>
-          </div>
-          <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:6px">
-            <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Quando talvez não precise</p>
-            <p>Quando a base de informações é pequena. Às vezes colar o texto na conversa já funciona.</p>
-          </div>
-        </div>
-      </div>
-    </details>
-    <details class="termo" name="termos">
-      <summary>O que é agente de IA?</summary>
-      <div class="termo-corpo">
-        <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-0.01em">O que é um agente de IA?</h3>
-        <p style="font-size:18px;line-height:1.6">É uma IA que não apenas responde. Ela recebe um objetivo, decide os passos e executa tarefas usando outras ferramentas.</p>
-        <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #D5DFEC;padding-top:18px">
-          <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Exemplo do dia a dia</p>
-          <p>Você pede para organizar os pedidos da semana. O agente lê as mensagens, atualiza a planilha e avisa quem precisa agir.</p>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:20px">
-          <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:6px">
-            <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Quando vale a pena</p>
-            <p>Quando a tarefa tem várias etapas e depende de decisões ao longo do caminho.</p>
-          </div>
-          <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:6px">
-            <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Quando talvez não precise</p>
-            <p>Quando as etapas são sempre as mesmas. Uma automação simples é mais barata, mais previsível e mais fácil de manter.</p>
-          </div>
-        </div>
-      </div>
-    </details>
-    <details class="termo" name="termos">
-      <summary>O que é prompt?</summary>
-      <div class="termo-corpo">
-        <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-0.01em">O que é um prompt?</h3>
-        <p style="font-size:18px;line-height:1.6">É a instrução que você escreve para a IA. Quanto mais claro o pedido, melhor a resposta.</p>
-        <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #D5DFEC;padding-top:18px">
-          <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Exemplo do dia a dia</p>
-          <p>Em vez de pedir "escreva um texto", pedir "escreva um e-mail de três linhas, em tom educado, cobrando uma resposta até sexta".</p>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:20px">
-          <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:6px">
-            <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Quando vale a pena</p>
-            <p>Sempre que você usar qualquer assistente de IA.</p>
-          </div>
-          <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:6px">
-            <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Quando talvez não precise</p>
-            <p>Ele nunca deixa de importar, mas muitas vezes aprender a pedir bem já resolve e dispensa algo maior.</p>
-          </div>
-        </div>
-      </div>
-    </details>
-    <details class="termo" name="termos">
-      <summary>O que é automação?</summary>
-      <div class="termo-corpo">
-        <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-0.01em">O que é automação?</h3>
-        <p style="font-size:18px;line-height:1.6">É deixar o computador fazer sozinho um trabalho repetitivo, seguindo regras que você definiu.</p>
-        <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #D5DFEC;padding-top:18px">
-          <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Exemplo do dia a dia</p>
-          <p>Toda vez que um cliente preenche um formulário, os dados vão para a planilha e ele recebe um e-mail de confirmação.</p>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:20px">
-          <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:6px">
-            <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Quando vale a pena</p>
-            <p>Quando a mesma tarefa se repete todos os dias do mesmo jeito.</p>
-          </div>
-          <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:6px">
-            <p style="font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#44526F">Quando talvez não precise</p>
-            <p>Quando a tarefa muda a cada vez e exige julgamento. Nesse caso a IA pode entrar como complemento.</p>
-          </div>
-        </div>
-      </div>
-    </details>
-  </div>
-</section>
-
-<!-- Contato -->
-<section id="contato" style="background:#F3F7FC">
-  <div style="max-width:1200px;margin:0 auto;padding:96px 32px;box-sizing:border-box;width:100%;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
-    <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px">
-      <p style="font-weight:700;font-size:14px;letter-spacing:0.12em;text-transform:uppercase;color:#011130">Contato</p>
-      <h2 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:clamp(32px,4.4vw,46px);line-height:1.1;letter-spacing:-0.02em;text-wrap:balance">Conte o que você precisa</h2>
-      <p style="font-size:19px;color:#44526F;max-width:460px">Se você ainda não sabe dar nome ao problema, tudo bem. Descreva com as suas palavras o que está difícil, lento ou repetitivo. Eu ajudo a transformar isso em um plano.</p>
-      <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
-        <a class="btn" data-wa="" href="https://wa.me/5577981330190?text=Oi!%20Vim%20pelo%20site%20da%20Soprana%20AI%20Solutions%20e%20gostaria%20de%20conversar%20sobre%20IA." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;box-sizing:border-box;padding:14px 28px;border-radius:999px;background:#0166FD;color:#fff;font-weight:700;font-size:17px">Chamar no WhatsApp</a>
-        <p style="font-size:15px;color:#44526F">(77) 98133-0190. Respondo em até 24 horas.</p>
-        <p style="font-size:15px;color:#44526F;max-width:460px">Prefere escrever? Preencha o formulário: ele chega direto no meu e-mail.</p>
+<!-- CONTATO -->
+<section id="contato" data-env="contato">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="label">07 // Contato</p>
+      <h2>Conte o que você precisa</h2>
+      <p class="lead" style="margin-top:16px">Se você ainda não sabe dar nome ao problema, tudo bem. Descreva com as suas palavras o que está difícil, lento ou repetitivo. Eu ajudo a transformar isso em um plano.</p>
+      <div class="contact-wa">
+        <a class="btn" data-wa href="https://wa.me/5577981330190?text=Oi!%20Vim%20pelo%20site%20da%20Soprana%20AI%20Solutions%20e%20gostaria%20de%20conversar%20sobre%20IA." target="_blank" rel="noopener">Chamar no WhatsApp <span class="arr">→</span></a>
+        <p><strong>(77) 98133-0190.</strong> Respondo em até 24 horas.</p>
+        <p>Prefere escrever? Preencha o formulário: ele chega direto no meu e-mail.</p>
       </div>
     </div>
-    <div style="flex:1 1 460px;min-width:0;box-sizing:border-box;background:#fff;border:1px solid #D5DFEC;border-radius:24px;padding:36px">
-      <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
-        <form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:20px">
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <label for="f-nome" style="font-weight:700;font-size:15px">Nome completo</label>
-            <input id="f-nome" name="nome" type="text" autocomplete="name" required="" style="min-height:48px;box-sizing:border-box;padding:12px 16px;border:1px solid #9FB0C8;border-radius:12px;background:#fff;color:#011130;font-size:17px">
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:20px">
-            <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:8px">
-              <label for="f-email" style="font-weight:700;font-size:15px">E-mail</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required="" style="min-height:48px;box-sizing:border-box;padding:12px 16px;border:1px solid #9FB0C8;border-radius:12px;background:#fff;color:#011130;font-size:17px">
+    <div class="form-card reveal">
+      <div id="form-wrap">
+        <div class="form-steps" aria-hidden="true">
+          <span class="fs on" id="fs-1"><b>1</b> Seus dados</span>
+          <span class="bar"><i id="fs-bar"></i></span>
+          <span class="fs" id="fs-2"><b>2</b> O problema</span>
+        </div>
+        <form id="contact-form" novalidate>
+          <div class="hp" aria-hidden="true"><label for="f-site">Não preencha este campo</label><input id="f-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="fstep on" id="fstep-1">
+            <div class="field">
+              <label for="f-nome">Nome completo</label>
+              <input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="100" required>
             </div>
-            <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:8px">
-              <label for="f-tel" style="font-weight:700;font-size:15px">Telefone ou WhatsApp</label>
-              <input id="f-tel" name="telefone" type="tel" autocomplete="tel" style="min-height:48px;box-sizing:border-box;padding:12px 16px;border:1px solid #9FB0C8;border-radius:12px;background:#fff;color:#011130;font-size:17px">
+            <div class="field-row">
+              <div class="field">
+                <label for="f-email">E-mail</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              </div>
+              <div class="field">
+                <label for="f-tel">Telefone ou WhatsApp</label>
+                <input id="f-tel" name="telefone" type="tel" autocomplete="tel" maxlength="25">
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-tipo">Com o que você quer ajuda?</label>
+              <select id="f-tipo" name="tipo" required>
+                <option value="Não sei por onde começar">Não sei por onde começar</option>
+                <option value="Escolher ou aprender a usar ferramentas de IA">Escolher ou aprender a usar ferramentas de IA</option>
+                <option value="Atendimento automático (chatbot)">Atendimento automático (chatbot)</option>
+                <option value="Assistente com os meus documentos (RAG)">Assistente com os meus documentos (RAG)</option>
+                <option value="Agente de IA">Agente de IA</option>
+                <option value="Automação de tarefas">Automação de tarefas</option>
+                <option value="Outro assunto">Outro assunto</option>
+              </select>
+            </div>
+            <p class="form-err" id="err-1" role="alert">Preencha o nome e um e-mail válido. Se informar telefone, use só números.</p>
+            <div class="form-actions">
+              <button class="btn" type="button" id="to-step-2">Continuar <span class="arr">→</span></button>
             </div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <label for="f-tipo" style="font-weight:700;font-size:15px">Com o que você quer ajuda?</label>
-            <select id="f-tipo" name="tipo" required="" style="min-height:48px;box-sizing:border-box;padding:12px 16px;border:1px solid #9FB0C8;border-radius:12px;background:#fff;color:#011130;font-size:17px">
-              <option value="Não sei por onde começar">Não sei por onde começar</option>
-              <option value="Escolher ou aprender a usar ferramentas de IA">Escolher ou aprender a usar ferramentas de IA</option>
-              <option value="Atendimento automático (chatbot)">Atendimento automático (chatbot)</option>
-              <option value="Assistente com os meus documentos (RAG)">Assistente com os meus documentos (RAG)</option>
-              <option value="Agente de IA">Agente de IA</option>
-              <option value="Automação de tarefas">Automação de tarefas</option>
-              <option value="Outro assunto">Outro assunto</option>
-            </select>
+          <div class="fstep" id="fstep-2">
+            <div class="field">
+              <label for="f-msg">Qual é o problema?</label>
+              <textarea id="f-msg" name="mensagem" maxlength="2000" required placeholder="Ex.: perco horas por semana respondendo as mesmas perguntas de clientes."></textarea>
+            </div>
+            <p class="form-err" id="err-2" role="alert">Conte um pouco do problema para enviar.</p>
+            <p class="form-err" id="err-send" role="alert">Não consegui enviar agora. Tente de novo ou me chame no WhatsApp.</p>
+            <div class="form-actions">
+              <button class="btn btn--ghost" type="button" id="to-step-1">← Voltar</button>
+              <button class="btn" type="submit" id="send-btn">Enviar mensagem</button>
+            </div>
+            <p class="form-fine">Respondo em até 24 horas. Seus dados serão usados apenas para responder a este contato. <a href="/privacidade">Política de privacidade</a>.</p>
           </div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <label for="f-msg" style="font-weight:700;font-size:15px">Qual é o problema?</label>
-            <textarea id="f-msg" name="mensagem" rows="5" required="" placeholder="Ex.: perco horas por semana respondendo as mesmas perguntas de clientes." style="box-sizing:border-box;padding:12px 16px;border:1px solid #9FB0C8;border-radius:12px;background:#fff;color:#011130;font-size:17px;resize:vertical;min-height:120px"></textarea>
-          </div>
-          <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
-            <label for="f-site">Não preencha este campo</label>
-            <input id="f-site" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
-            <p role="alert" style="font-size:15px;color:#9B1C1C;background:#FDECEC;border:1px solid #F3B9B9;border-radius:12px;padding:12px 16px">Não consegui enviar agora. Tente de novo em instantes ou chame no WhatsApp: (77) 98133-0190.</p>
-          </sc-if>
-          <button class="btn" type="submit" style="cursor:pointer;min-height:52px;padding:14px 28px;border:0;border-radius:999px;background:#0166FD;color:#fff;font-weight:700;font-size:17px">{{ sendLabel }}</button>
-          <p style="font-size:14px;color:#44526F">Respondo em até 24 horas. Seus dados serão usados apenas para responder a este contato.</p>
         </form>
-      </sc-if>
-      <sc-if value="{{ showSent }}" hint-placeholder-val="{{ false }}">
-        <div role="status" style="display:flex;flex-direction:column;gap:20px">
-          <h3 style="font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:28px">Mensagem enviada</h3>
-          <p style="color:#44526F">Recebi o seu contato. Respondo em até 24 horas, por e-mail ou pelo telefone que você deixou.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:12px">
-            <button type="button" onClick="{{ back }}" style="cursor:pointer;min-height:48px;padding:10px 24px;border:2px solid #011130;border-radius:999px;background:#fff;color:#011130;font-weight:700;font-size:16px">Enviar outra mensagem</button>
-          </div>
+      </div>
+      <div id="sent-wrap" class="summary-box" hidden>
+        <h3 tabindex="-1" id="sent-title">Mensagem enviada</h3>
+        <p>Recebi o seu contato. Respondo em até 24 horas, pelo e-mail ou telefone que você informou.</p>
+        <div class="summary-actions">
+          <button type="button" class="btn btn--ghost" id="again-btn">Enviar outra mensagem</button>
         </div>
-      </sc-if>
+      </div>
     </div>
   </div>
 </section>
+</main>
 
-<!-- Rodapé -->
-<footer style="max-width:1200px;margin:0 auto;padding:40px 32px 48px;box-sizing:border-box;width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px">
-    <img src="./assets/logo-280.webp" srcset="./assets/logo-280.webp 280w, ./assets/logo-420.webp 420w" sizes="117px" width="117" height="56" loading="lazy" decoding="async" alt="Soprana AI Solutions" style="height:56px;width:auto;display:block">
-    <p style="font-size:15px;color:#44526F;max-width:300px">Consultoria e soluções em inteligência artificial, em linguagem simples.</p>
-  </div>
-  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px">
-    <a class="nav" href="#servicos" style="padding:12px 4px;font-size:15px;font-weight:500">Serviços</a>
-    <a class="nav" href="#principio" style="padding:12px 4px;font-size:15px;font-weight:500">Nosso jeito</a>
-    <a class="nav" href="#conceitos" style="padding:12px 4px;font-size:15px;font-weight:500">IA sem mistério</a>
-    <a class="nav" href="#quem-sou" style="padding:12px 4px;font-weight:500;font-size:15px">Quem sou eu</a>
-    <a class="nav" href="#contato" style="padding:12px 4px;font-size:15px;font-weight:500">Contato</a>
-    <a class="nav" data-wa="" href="https://wa.me/5577981330190?text=Oi!%20Vim%20pelo%20site%20da%20Soprana%20AI%20Solutions%20e%20gostaria%20de%20conversar%20sobre%20IA." target="_blank" rel="noopener" style="padding:12px 4px;font-size:15px;font-weight:500">WhatsApp</a>
-    <a class="nav" href="https://www.instagram.com/soprana.ai.solutions/" target="_blank" rel="noopener" style="padding:12px 4px;font-size:15px;font-weight:500">Instagram</a>
-    <a class="nav" href="./privacidade.html" style="padding:12px 4px;font-size:15px;font-weight:500">Política de privacidade</a>
-    <p style="font-size:14px;color:#44526F">© 2026 Soprana AI Solutions</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">
+      <span class="chip"><img src="/assets/logo-280.webp" alt="Soprana AI Solutions" width="280" height="141" loading="lazy" decoding="async"></span>
+      <p>Consultoria e soluções em inteligência artificial, em linguagem simples.</p>
+    </div>
+    <div class="footer-nav">
+      <a href="#servicos" data-nav>Serviços</a>
+      <a href="#conceitos" data-nav>IA sem mistério</a>
+      <a href="#contato" data-nav>Contato</a>
+      <a data-wa href="https://wa.me/5577981330190?text=Oi!%20Vim%20pelo%20site%20da%20Soprana%20AI%20Solutions%20e%20gostaria%20de%20conversar%20sobre%20IA." target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/soprana.ai.solutions/" target="_blank" rel="noopener">Instagram</a>
+      <a class="legal" href="/privacidade">Política de privacidade</a>
+      <p>© 2026 Soprana AI Solutions</p>
+    </div>
   </div>
 </footer>
 
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":5800}}'>
-class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = { status: 'idle' };
-  }
-  renderVals() {
-    return {
-      showForm: this.state.status !== 'sent',
-      showSent: this.state.status === 'sent',
-      showError: this.state.status === 'error',
-      sendLabel: this.state.status === 'sending' ? 'Enviando...' : 'Enviar mensagem',
-      // O envio por e-mail é feito pela função src/contato.js (Cloudflare Worker + Resend).
-      // A validação de verdade fica no servidor; aqui só há validação básica.
-      submit: async (e) => {
-        e.preventDefault();
-        if (this.state.status === 'sending') return;
-        const f = e.currentTarget || e.target;
-        const g = (n) => (f.elements[n] && f.elements[n].value ? f.elements[n].value.trim() : '');
-        if (g('website')) { this.setState({ status: 'sent' }); return; } // campo isca preenchido: provável robô
-        const body = {
-          nome: g('nome'), email: g('email'), telefone: g('telefone'),
-          tipo: g('tipo'), mensagem: g('mensagem'),
-          origem: (window.saisOrigem ? window.saisOrigem() : 'site')
-        };
-        this.setState({ status: 'sending' });
-        try {
-          const r = await fetch('/api/contato', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body)
-          });
-          if (!r.ok) throw new Error('http ' + r.status);
-          this.setState({ status: 'sent' });
-        } catch (err) {
-          this.setState({ status: 'error' });
-        }
-      },
-      back: () => this.setState({ status: 'idle' })
-    };
-  }
-}
-</script>
+<script src="/js/app.js" defer></script>
+<script src="/js/origem.js" defer></script>
 </body>
 </html>

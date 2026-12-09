@@ -1,0 +1,587 @@
+(function () {
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var body = document.body;
+
+  /* ================= dados ================= */
+  var RUNGS = [
+    { title: "Pedir melhor a uma ferramenta pronta",
+      desc: "Um bom pedido, numa ferramenta que você já tem.",
+      full: "Antes de comprar ou construir qualquer coisa, vale aprender a pedir do jeito certo para a ferramenta que você já usa. Contexto, objetivo e formato da resposta mudam tudo — e muitas vezes isso já resolve.",
+      ex: "Transformar \u201Cescreva um texto\u201D em um pedido com tom, tamanho e prazo definidos — e receber uma resposta pronta para usar.",
+      tag: "Muitas vezes basta aqui",
+      tipo: "Escolher ou aprender a usar ferramentas de IA" },
+    { title: "Automatizar uma tarefa repetitiva",
+      desc: "Conectar ferramentas para o trabalho acontecer sozinho.",
+      full: "Quando a tarefa se repete sempre do mesmo jeito, dá para conectar as ferramentas que você já usa e deixar o trabalho acontecer sozinho, seguindo regras claras que você define.",
+      ex: "Formulário preenchido \u2192 dados vão para a planilha \u2192 cliente recebe a confirmação. Sem ninguém copiar e colar.",
+      tag: "",
+      tipo: "Automação de tarefas" },
+    { title: "Chatbot ou assistente com seus documentos",
+      desc: "Responde clientes ou equipe com o que a empresa sabe.",
+      full: "Um assistente que responde com base nos documentos da sua empresa — contratos, manuais, tabelas — em vez de inventar respostas. Atende clientes ou ajuda a equipe, a qualquer hora.",
+      ex: "Um cliente pergunta sobre uma cláusula às 22h e recebe a resposta baseada no contrato, na hora.",
+      tag: "",
+      tipo: "Assistente com os meus documentos (RAG)" },
+    { title: "Agente de IA",
+      desc: "Executa tarefas em várias etapas, tomando decisões pelo caminho.",
+      full: "O degrau mais alto: a IA recebe um objetivo, decide os passos e executa tarefas usando outras ferramentas. É o mais poderoso — e também o que mais custa e exige acompanhamento. Só vale quando os degraus de baixo não resolvem.",
+      ex: "O agente lê as mensagens da semana, organiza os pedidos numa planilha e avisa quem precisa agir.",
+      tag: "",
+      tipo: "Agente de IA" }
+  ];
+
+  var SERVICES = [
+    { title: "Consultoria e orientação",
+      desc: "Conversamos sobre a sua rotina e identificamos onde a IA realmente ajuda, e também onde ela não ajuda.",
+      ex: "Uma conversa sobre a sua rotina para mapear onde a IA ajuda — e onde ela não ajuda. Você sai com um caminho claro, não com uma lista de compras.",
+      foot: "Ponto de partida de qualquer projeto",
+      tipo: "Não sei por onde começar" },
+    { title: "Escolha e uso de ferramentas",
+      desc: "Existem dezenas de ferramentas de IA. Indico a que combina com a sua necessidade e ensino a usar bem.",
+      ex: "Você sai sabendo qual ferramenta usar para cada tarefa — texto, imagem, reuniões — e como pedir do jeito certo para ela responder bem.",
+      foot: "Assistentes, texto, imagem, reuniões",
+      tipo: "Escolher ou aprender a usar ferramentas de IA" },
+    { title: "Atendimento automático",
+      desc: "Um assistente que responde seus clientes pelo WhatsApp ou pelo site, a qualquer hora, com as informações do seu negócio.",
+      ex: "Cliente pergunta o horário de funcionamento às 22h no WhatsApp e recebe a resposta na hora, com as informações do seu negócio.",
+      foot: "Termo técnico: chatbot",
+      tipo: "Atendimento automático (chatbot)" },
+    { title: "Assistente com os seus documentos",
+      desc: "Uma IA que responde perguntas com base em contratos, manuais e arquivos da sua empresa, em vez de inventar respostas.",
+      ex: "\u201CQuantos dias de férias o contrato prevê?\u201D — a resposta vem do documento da empresa, não da imaginação da IA.",
+      foot: "Termo técnico: RAG",
+      tipo: "Assistente com os meus documentos (RAG)" },
+    { title: "Ajudantes que executam tarefas",
+      desc: "Programas que recebem um objetivo e cuidam das etapas por você: pesquisar, organizar, responder e avisar.",
+      ex: "O ajudante pesquisa, organiza e avisa quem precisa agir — você só confere o resultado final.",
+      foot: "Termo técnico: agente de IA",
+      tipo: "Agente de IA" },
+    { title: "Automação de tarefas",
+      desc: "Tire do seu caminho o trabalho repetitivo: planilhas, e-mails, cadastros e relatórios.",
+      ex: "Planilha, e-mail e cadastro atualizados sozinhos, seguindo as regras que você definiu — sem copiar e colar.",
+      foot: "Muitas vezes a melhor resposta",
+      tipo: "Automação de tarefas" }
+  ];
+
+  var STEPS = [
+    { title: "Conversa inicial", desc: "Você conta o que precisa, no seu ritmo e com as suas palavras." },
+    { title: "Diagnóstico", desc: "Analiso o cenário e aponto a opção mais simples que resolve." },
+    { title: "Proposta clara", desc: "Você recebe o que será feito, como e por quê, sem termos técnicos desnecessários." },
+    { title: "Entrega e acompanhamento", desc: "Coloco em prática e ensino você ou a sua equipe a usar no dia a dia." }
+  ];
+
+  var TERMS = [
+    { id: "ia", label: "O que é IA?", title: "O que é inteligência artificial?",
+      short: "São programas de computador capazes de fazer tarefas que normalmente exigiriam inteligência humana, como entender um texto, escrever uma resposta ou reconhecer uma imagem.",
+      example: "Você pede a um assistente que resuma um e-mail longo. Ele lê o texto e devolve só o essencial.",
+      when: "Quando existem tarefas com texto, imagens ou dados que tomam tempo e seguem algum padrão.",
+      not: "Quando uma regra simples ou uma planilha já resolve. Nem todo problema precisa de IA." },
+    { id: "chatbot", label: "O que é chatbot?", title: "O que é um chatbot?",
+      short: "É um programa que conversa com as pessoas por mensagem, no site ou no WhatsApp, para tirar dúvidas ou fazer atendimentos.",
+      example: "Um cliente pergunta o horário de funcionamento às 22h e recebe a resposta na hora, sem esperar ninguém.",
+      when: "Quando muitas pessoas fazem as mesmas perguntas todos os dias.",
+      not: "Quando cada atendimento é muito particular e exige uma pessoa desde o início, ou quando uma página de perguntas frequentes já basta." },
+    { id: "rag", label: "O que é RAG?", title: "O que é RAG?",
+      short: "É a sigla, em inglês, para geração aumentada por recuperação de informações. Antes de responder, a IA consulta os seus documentos e usa o que encontrou na resposta.",
+      example: "Um funcionário pergunta quantos dias de férias o contrato prevê. A IA busca no documento da empresa e responde com base nele.",
+      when: "Quando a IA precisa responder com informações específicas do seu negócio, que ela não conhece por conta própria.",
+      not: "Quando a base de informações é pequena. Às vezes colar o texto na conversa já funciona." },
+    { id: "agente", label: "O que é agente de IA?", title: "O que é um agente de IA?",
+      short: "É uma IA que não apenas responde. Ela recebe um objetivo, decide os passos e executa tarefas usando outras ferramentas.",
+      example: "Você pede para organizar os pedidos da semana. O agente lê as mensagens, atualiza a planilha e avisa quem precisa agir.",
+      when: "Quando a tarefa tem várias etapas e depende de decisões ao longo do caminho.",
+      not: "Quando as etapas são sempre as mesmas. Uma automação simples é mais barata, mais previsível e mais fácil de manter." },
+    { id: "prompt", label: "O que é prompt?", title: "O que é um prompt?",
+      short: "É a instrução que você escreve para a IA. Quanto mais claro o pedido, melhor a resposta.",
+      example: "Em vez de pedir \u201Cescreva um texto\u201D, pedir \u201Cescreva um e-mail de três linhas, em tom educado, cobrando uma resposta até sexta\u201D.",
+      when: "Sempre que você usar qualquer assistente de IA.",
+      not: "Ele nunca deixa de importar, mas muitas vezes aprender a pedir bem já resolve e dispensa algo maior." },
+    { id: "automacao", label: "O que é automação?", title: "O que é automação?",
+      short: "É deixar o computador fazer sozinho um trabalho repetitivo, seguindo regras que você definiu.",
+      example: "Toda vez que um cliente preenche um formulário, os dados vão para a planilha e ele recebe um e-mail de confirmação.",
+      when: "Quando a mesma tarefa se repete todos os dias do mesmo jeito.",
+      not: "Quando a tarefa muda a cada vez e exige julgamento. Nesse caso a IA pode entrar como complemento." }
+  ];
+
+  /* ================= pulso de energia no clique =================
+     Feedback visual instantâneo e não-bloqueante: um anel de energia
+     com faíscas nasce no ponto exato do toque/clique, enquanto a ação
+     acontece na hora — nada de tela de espera ou contador. */
+  function spawnPulse(x, y) {
+    if (reduceMotion) return;
+    var ring = document.createElement("span");
+    ring.className = "click-pulse";
+    ring.setAttribute("aria-hidden", "true");
+    ring.style.left = x + "px";
+    ring.style.top = y + "px";
+    document.body.appendChild(ring);
+    setTimeout(function () { ring.remove(); }, 620);
+    for (var i = 0; i < 6; i++) {
+      var sp = document.createElement("span");
+      sp.className = "click-spark";
+      sp.setAttribute("aria-hidden", "true");
+      var ang = (i / 6) * Math.PI * 2 + Math.random() * 0.5;
+      var dist = 34 + Math.random() * 26;
+      sp.style.left = x + "px";
+      sp.style.top = y + "px";
+      sp.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+      sp.style.setProperty("--dy", Math.sin(ang) * dist + "px");
+      document.body.appendChild(sp);
+      (function (el) { setTimeout(function () { el.remove(); }, 560); })(sp);
+    }
+  }
+  document.addEventListener("pointerdown", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest("a, button, select, input, textarea, label, [role='tab']")) {
+      spawnPulse(e.clientX, e.clientY);
+    }
+  }, { passive: true });
+
+  /* As ações executam imediatamente, sem tela de loading:
+     o movimento fica por conta do pulso no clique e das animações
+     de abertura de cada painel. */
+  function hudTransition(duration, label, done) { done(); }
+
+  /* ================= abertura ================= */
+  var intro = document.getElementById("intro");
+  var introStage = document.getElementById("intro-stage");
+  var introDone = false;
+  function finishIntro() {
+    if (introDone) return;
+    introDone = true;
+    intro.classList.add("gone");
+    body.classList.add("ready");
+  }
+  if (reduceMotion) {
+    body.classList.add("noanim");
+    finishIntro();
+  } else {
+    for (var i = 0; i < 26; i++) {
+      var pt = document.createElement("span");
+      pt.className = "intro-pt";
+      var a = Math.random() * Math.PI * 2;
+      var rO = 46 + Math.random() * 42; /* % da largura do palco */
+      var aT = (i / 26) * Math.PI * 2;
+      pt.style.setProperty("--sx", "calc(" + Math.cos(a) * rO + "cqw)");
+      pt.style.left = "50%"; pt.style.top = "50%";
+      pt.style.setProperty("--sx", (Math.cos(a) * (180 + Math.random() * 160)) + "px");
+      pt.style.setProperty("--sy", (Math.sin(a) * (180 + Math.random() * 160)) + "px");
+      pt.style.setProperty("--tx", (Math.cos(aT) * 132) + "px");
+      pt.style.setProperty("--ty", (Math.sin(aT) * 132) + "px");
+      pt.style.animationDelay = (Math.random() * 0.35) + "s";
+      introStage.appendChild(pt);
+    }
+    requestAnimationFrame(function () { intro.classList.add("play"); });
+    setTimeout(function () { intro.classList.add("zoom"); }, 1750);
+    setTimeout(finishIntro, 2650);
+    setTimeout(finishIntro, 4200); /* trava de segurança: a home sempre abre */
+    document.getElementById("skip-intro").addEventListener("click", finishIntro);
+    intro.addEventListener("click", function (e) { if (e.target === intro) finishIntro(); });
+  }
+
+  /* ================= navegação ================= */
+  var menuBtn = document.getElementById("menu-btn");
+  var menuSheet = document.getElementById("menu-sheet");
+  menuBtn.addEventListener("click", function () {
+    var open = menuSheet.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  function goTo(hash) {
+    var target = document.querySelector(hash);
+    if (!target) return;
+    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
+  document.querySelectorAll("[data-nav]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      var hash = link.getAttribute("href");
+      if (!hash || hash.charAt(0) !== "#") return;
+      e.preventDefault();
+      menuSheet.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      if (reduceMotion) { goTo(hash); return; }
+      hudTransition(650, "Navegando", function () { goTo(hash); });
+    });
+  });
+
+  /* ambientes + aba ativa */
+  var navLinks = document.querySelectorAll(".pill-nav a[data-nav][href]");
+  var envIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      body.setAttribute("data-env", en.target.getAttribute("data-env") || "inicio");
+      var id = "#" + en.target.id;
+      navLinks.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === id); });
+    });
+  }, { rootMargin: "-42% 0px -50% 0px" });
+  document.querySelectorAll("main section[id]").forEach(function (s) { envIO.observe(s); });
+
+  /* barra de progresso de leitura */
+  var progress = document.getElementById("scroll-progress");
+  var heroH1 = document.querySelector(".hero h1");
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? window.scrollY / max : 0;
+    progress.style.width = (p * 100) + "%";
+    if (!reduceMotion && heroH1) {
+      var y = Math.min(window.scrollY, 600);
+      heroH1.style.transform = "translateY(" + (y * 0.12) + "px) scale(" + (1 - y * 0.00012) + ")";
+      heroH1.style.opacity = String(1 - y * 0.0009);
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* reveal on scroll */
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); rio.unobserve(en.target); }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px 22% 0px" });
+    document.querySelectorAll(".reveal").forEach(function (el) { rio.observe(el); });
+    /* trava de segurança: nada fica escondido se o scroll não disparar */
+    setTimeout(function () {
+      document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+    }, 6500);
+  } else {
+    body.classList.add("noanim");
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ================= degraus ================= */
+  var ladder = document.getElementById("ladder");
+  var rungPanel = document.getElementById("rung-panel");
+  var currentRung = -1;
+  RUNGS.forEach(function (r, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "rung";
+    b.setAttribute("aria-expanded", "false");
+    var bars = "";
+    for (var k = 0; k < 4; k++) bars += "<i class='" + (k <= i ? "on" : "") + "'></i>";
+    b.innerHTML = "<span class='num'>0" + (i + 1) + "</span><h3>" + r.title + "</h3><p>" + r.desc + "</p>" +
+      "<span class='bars' aria-hidden='true'>" + bars + "</span><span class='open-hint'>Toque para abrir</span>";
+    b.addEventListener("click", function () { openRung(i); });
+    ladder.appendChild(b);
+  });
+  function openRung(i) {
+    if (i === currentRung && rungPanel.classList.contains("open")) return;
+    hudTransition(1200, "Analisando degrau", function () {
+      currentRung = i;
+      var r = RUNGS[i];
+      ladder.querySelectorAll(".rung").forEach(function (el, j) {
+        el.setAttribute("aria-expanded", j === i ? "true" : "false");
+      });
+      document.getElementById("rung-kicker").textContent = "Degrau 0" + (i + 1) + " de 4";
+      document.getElementById("rung-title").textContent = r.title;
+      document.getElementById("rung-desc").textContent = r.full;
+      document.getElementById("rung-ex").textContent = r.ex;
+      var tag = document.getElementById("rung-tag");
+      tag.hidden = !r.tag; tag.textContent = r.tag || "";
+      rungPanel.classList.remove("open"); void rungPanel.offsetWidth;
+      rungPanel.classList.add("open");
+      rungPanel.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+    });
+  }
+  document.getElementById("rung-cta").addEventListener("click", function () {
+    if (currentRung < 0) return;
+    prefillAndGo(RUNGS[currentRung].tipo);
+  });
+
+  /* ================= serviços ================= */
+  var grid = document.getElementById("services-grid");
+  var svcPanel = document.getElementById("service-panel");
+  var currentSvc = -1;
+  SERVICES.forEach(function (s, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "service";
+    b.style.setProperty("--i", i);
+    b.innerHTML = "<span class='go' aria-hidden='true'>→</span><p class='n'>/ 0" + (i + 1) + "</p><h3>" + s.title + "</h3><p>" + s.desc + "</p><p class='foot'>" + s.foot + "</p>";
+    b.addEventListener("click", function () { openService(i); });
+    /* profundidade: inclina com o mouse */
+    if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+      b.addEventListener("mousemove", function (e) {
+        var rect = b.getBoundingClientRect();
+        var x = (e.clientX - rect.left) / rect.width - 0.5;
+        var y = (e.clientY - rect.top) / rect.height - 0.5;
+        b.style.transform = "rotateY(" + (x * 9) + "deg) rotateX(" + (-y * 9) + "deg) translateY(-4px)";
+      });
+      b.addEventListener("mouseleave", function () { b.style.transform = ""; });
+    }
+    grid.appendChild(b);
+  });
+  function openService(i) {
+    hudTransition(1400, "Abrindo serviço", function () {
+      currentSvc = i;
+      var s = SERVICES[i];
+      document.getElementById("svc-kicker").textContent = "Serviço 0" + (i + 1) + " de 6";
+      document.getElementById("svc-title").textContent = s.title;
+      document.getElementById("svc-desc").textContent = s.desc;
+      document.getElementById("svc-ex").textContent = s.ex;
+      svcPanel.classList.remove("open"); void svcPanel.offsetWidth;
+      svcPanel.classList.add("open");
+      svcPanel.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+    });
+  }
+  document.getElementById("svc-close").addEventListener("click", function () {
+    svcPanel.classList.remove("open"); currentSvc = -1;
+  });
+  document.getElementById("svc-cta").addEventListener("click", function () {
+    if (currentSvc < 0) return;
+    prefillAndGo(SERVICES[currentSvc].tipo);
+  });
+
+  /* ================= como funciona ================= */
+  var tabsWrap = document.getElementById("step-tabs");
+  var stepBody = document.getElementById("step-body");
+  var currentStep = 0, autoTimer = null, userTouched = false;
+  STEPS.forEach(function (s, i) {
+    var t = document.createElement("button");
+    t.type = "button";
+    t.className = "step-tab";
+    t.setAttribute("role", "tab");
+    t.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    t.innerHTML = "<span class='sn'>0" + (i + 1) + "</span>" + s.title;
+    t.addEventListener("click", function () { userTouched = true; stopAuto(); showStep(i, true); });
+    tabsWrap.appendChild(t);
+  });
+  function showStep(i, animate) {
+    currentStep = (i + STEPS.length) % STEPS.length;
+    tabsWrap.querySelectorAll(".step-tab").forEach(function (t, j) {
+      t.setAttribute("aria-selected", j === currentStep ? "true" : "false");
+    });
+    document.getElementById("step-bar").style.width = ((currentStep + 1) / STEPS.length * 100) + "%";
+    document.getElementById("step-kicker").textContent = "Passo " + (currentStep + 1) + " de 4";
+    document.getElementById("step-title").textContent = STEPS[currentStep].title;
+    document.getElementById("step-desc").textContent = STEPS[currentStep].desc;
+    document.getElementById("step-next").textContent = currentStep === STEPS.length - 1 ? "Recomeçar ↺" : "Avançar →";
+    if (animate && !reduceMotion) {
+      stepBody.classList.remove("swap"); void stepBody.offsetWidth; stepBody.classList.add("swap");
+    }
+  }
+  function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+  document.getElementById("step-next").addEventListener("click", function () {
+    userTouched = true; stopAuto();
+    hudTransition(800, "Avançando", function () { showStep(currentStep + 1, true); });
+  });
+  document.getElementById("step-prev").addEventListener("click", function () {
+    userTouched = true; stopAuto(); showStep(currentStep - 1, true);
+  });
+  showStep(0, false);
+  if (!reduceMotion) {
+    autoTimer = setInterval(function () { if (!userTouched) showStep(currentStep + 1, true); }, 4600);
+  }
+
+  /* ================= IA sem mistério ================= */
+  var termsList = document.getElementById("terms-list");
+  var termPanel = document.getElementById("term-panel");
+  var currentTerm = "ia";
+  TERMS.forEach(function (t) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "term-btn";
+    b.setAttribute("aria-pressed", t.id === currentTerm ? "true" : "false");
+    b.innerHTML = t.label + "<span class='arr' aria-hidden='true'>→</span>";
+    b.addEventListener("click", function () { openTerm(t.id); });
+    termsList.appendChild(b);
+  });
+  function fillTerm(t) {
+    document.getElementById("term-title").textContent = t.title;
+    document.getElementById("term-short").textContent = t.short;
+    document.getElementById("term-example").textContent = t.example;
+    document.getElementById("term-when").textContent = t.when;
+    document.getElementById("term-not").textContent = t.not;
+  }
+  function openTerm(id) {
+    if (id === currentTerm) return;
+    hudTransition(1000, "Decodificando termo", function () {
+      currentTerm = id;
+      var t = TERMS.filter(function (x) { return x.id === id; })[0] || TERMS[0];
+      termsList.querySelectorAll(".term-btn").forEach(function (b, j) {
+        b.setAttribute("aria-pressed", TERMS[j].id === id ? "true" : "false");
+      });
+      fillTerm(t);
+      termPanel.classList.remove("scan", "swap-in"); void termPanel.offsetWidth;
+      termPanel.classList.add("scan", "swap-in");
+    });
+  }
+  fillTerm(TERMS[0]);
+
+  /* ================= contato ================= */
+  var form = document.getElementById("contact-form");
+  var fstep1 = document.getElementById("fstep-1");
+  var fstep2 = document.getElementById("fstep-2");
+  var err1 = document.getElementById("err-1");
+  var err2 = document.getElementById("err-2");
+  var tipoSel = document.getElementById("f-tipo");
+
+  function setStep(n, back) {
+    fstep1.classList.toggle("on", n === 1);
+    fstep2.classList.toggle("on", n === 2);
+    fstep2.classList.toggle("back", !!back);
+    document.getElementById("fs-1").classList.toggle("on", n === 1);
+    document.getElementById("fs-2").classList.toggle("on", n === 2);
+    document.getElementById("fs-bar").style.width = n === 1 ? "50%" : "100%";
+  }
+  document.getElementById("to-step-2").addEventListener("click", function () {
+    var nome = document.getElementById("f-nome").value.trim();
+    var email = document.getElementById("f-email").value.trim();
+    var tel = document.getElementById("f-tel").value.trim();
+    var ok = nome.length > 1 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && (!tel || /^[0-9+()\-.\s]{8,25}$/.test(tel));
+    err1.classList.toggle("show", !ok);
+    if (!ok) return;
+    hudTransition(900, "Etapa 1 concluída", function () {
+      setStep(2, false);
+      document.getElementById("f-msg").focus();
+    });
+  });
+  document.getElementById("to-step-1").addEventListener("click", function () { setStep(1, true); });
+  /* Enter na etapa 1 avança para a etapa 2 (em vez de tentar enviar o formulário) */
+  fstep1.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target && e.target.tagName === "INPUT") {
+      e.preventDefault();
+      document.getElementById("to-step-2").click();
+    }
+  });
+
+  function prefillAndGo(tipo) {
+    var found = false;
+    for (var i = 0; i < tipoSel.options.length; i++) {
+      if (tipoSel.options[i].value === tipo) { found = true; break; }
+    }
+    if (found) tipoSel.value = tipo;
+    hudTransition(900, "Preparando formulário", function () { goTo("#contato"); });
+  }
+
+  var formWrap = document.getElementById("form-wrap");
+  var sentWrap = document.getElementById("sent-wrap");
+  var sendBtn = document.getElementById("send-btn");
+  var errSend = document.getElementById("err-send");
+  var sending = false;
+  function val(name) {
+    var el = form.elements[name];
+    return el && el.value ? el.value.trim() : "";
+  }
+  function showSent() {
+    formWrap.hidden = true;
+    sentWrap.hidden = false;
+    document.getElementById("sent-title").focus();
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (sending) return;
+    var msg = val("mensagem");
+    err2.classList.toggle("show", msg.length < 3);
+    errSend.classList.remove("show");
+    if (msg.length < 3) return;
+    if (val("website")) { showSent(); return; } /* campo isca preenchido: provável robô */
+    sending = true;
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Enviando...";
+    fetch("/api/contato", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        nome: val("nome"), email: val("email"), telefone: val("telefone"),
+        tipo: val("tipo"), mensagem: msg,
+        origem: window.saisOrigem ? window.saisOrigem() : "site"
+      })
+    }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      showSent();
+    }).catch(function () {
+      errSend.classList.add("show");
+    }).then(function () {
+      sending = false;
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Enviar mensagem";
+    });
+  });
+  document.getElementById("again-btn").addEventListener("click", function () {
+    form.reset();
+    setStep(1, true);
+    sentWrap.hidden = true;
+    formWrap.hidden = false;
+    document.getElementById("f-nome").focus();
+  });
+
+  /* ================= rede neural (canvas) ================= */
+  var canvas = document.getElementById("net");
+  var ctx = canvas.getContext && canvas.getContext("2d");
+  if (ctx) {
+    var W = 0, H = 0, nodes = [], mouse = { x: -9999, y: -9999 }, raf = null;
+    var tint = { r: 18, g: 160, b: 242 };
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      var count = Math.min(85, Math.max(34, Math.floor(W * H / 22000)));
+      nodes = [];
+      for (var i = 0; i < count; i++) {
+        nodes.push({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+          r: 1 + Math.random() * 1.8
+        });
+      }
+    }
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      var i, j, n, d, dx, dy;
+      for (i = 0; i < nodes.length; i++) {
+        n = nodes[i];
+        n.x += n.vx; n.y += n.vy;
+        dx = mouse.x - n.x; dy = mouse.y - n.y; d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 150 && d > 1) { n.x += dx / d * 0.35; n.y += dy / d * 0.35; }
+        if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20;
+        if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20;
+      }
+      for (i = 0; i < nodes.length; i++) {
+        for (j = i + 1; j < nodes.length; j++) {
+          dx = nodes[i].x - nodes[j].x; dy = nodes[i].y - nodes[j].y;
+          d = dx * dx + dy * dy;
+          if (d < 12100) {
+            ctx.strokeStyle = "rgba(" + tint.r + "," + tint.g + "," + tint.b + "," + (0.16 * (1 - d / 12100)) + ")";
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+          }
+        }
+      }
+      ctx.fillStyle = "rgba(140,210,255,.75)";
+      for (i = 0; i < nodes.length; i++) {
+        ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, nodes[i].r, 0, Math.PI * 2); ctx.fill();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
+      else if (!raf && !reduceMotion) { raf = requestAnimationFrame(frame); }
+    });
+    resize();
+    if (reduceMotion) {
+      /* desenha um quadro estático */
+      ctx.clearRect(0, 0, W, H);
+      frameStatic();
+    } else {
+      raf = requestAnimationFrame(frame);
+    }
+    function frameStatic() {
+      for (var i = 0; i < nodes.length; i++) {
+        for (var j = i + 1; j < nodes.length; j++) {
+          var dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y, d = dx * dx + dy * dy;
+          if (d < 12100) {
+            ctx.strokeStyle = "rgba(18,160,242,.10)";
+            ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = "rgba(140,210,255,.6)";
+        ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, nodes[i].r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+})();
