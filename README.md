@@ -5,7 +5,7 @@ Landing page, política de privacidade e página 404 da Soprana AI Solutions. Re
 ## Estrutura
 
 ```
-Main.dc.html         página principal (será renomeada para index.html no deploy)
+index.html           página principal
 privacidade.html     política de privacidade
 404.html             página de erro
 _runtime/            React e suporte que montam a página principal
@@ -18,7 +18,7 @@ favicon.ico, favicon-32.png, apple-touch-icon.png
 
 ## Ver no computador
 
-Abra um servidor local dentro desta pasta e acesse `Main.dc.html` pelo navegador (abrir o arquivo direto pode não funcionar):
+Abra um servidor local dentro desta pasta e acesse `index.html` pelo navegador (abrir o arquivo direto pode não funcionar):
 
 ```powershell
 python -I -m http.server 8000
@@ -31,6 +31,5 @@ python -I -m http.server 8000
 ## Antes de publicar
 
 - Criar a conta no Resend, gerar a chave e configurar as duas variáveis na Cloudflare.
-- Renomear `Main.dc.html` para `index.html` e ajustar os links de volta ao início.
 - Criar `robots.txt` e `sitemap.xml` com o endereço final.
 - Configurar headers de segurança e cache na hospedagem.
