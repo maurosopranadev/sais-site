@@ -204,6 +204,7 @@ body.noanim .hero-el{transform:none;animation:none}
 }
 .hero h1 .thin{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(190,220,255,.85)}
 .hero h1 .grad{display:block;background:linear-gradient(92deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .rest{display:block;margin-top:16px;text-transform:none;font-weight:600;letter-spacing:0;line-height:1.2;color:var(--muted);font-size:clamp(20px,2.5vw,34px)}
 .hero .sub{color:var(--muted);font-size:clamp(17px,1.7vw,21px);max-width:52ch;margin:26px 0 0}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .hero-note{margin-top:22px;color:var(--faint);font-size:15px}
@@ -511,7 +512,8 @@ body.noanim .reveal{opacity:1;transform:none;transition:none}
 
 /* ---------- responsivo ---------- */
 @media (max-width:1020px){
-  .hero-grid{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid>div{min-width:0}
   .hero-orbit{max-width:340px;order:-1}
   .hero{min-height:0}
   .ladder{grid-template-columns:repeat(2,1fr)}
@@ -533,7 +535,7 @@ body.noanim .reveal{opacity:1;transform:none;transition:none}
   .pill-nav .hide-mobile{display:none}
   .pill-nav .only-mobile{display:inline-flex}
   .menu-sheet{bottom:70px}
-  .hero h1{font-size:clamp(40px,12.5vw,58px)}
+  .hero h1{font-size:clamp(32px,11.2vw,58px)}
   #skip-intro{bottom:20px;right:20px}
   .site-footer{padding-bottom:104px}
 }
