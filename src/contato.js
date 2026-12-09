@@ -55,6 +55,17 @@ export async function tratarContato(request, env) {
   }
   if (Number(request.headers.get('Content-Length')) > TAMANHO_MAXIMO) return json(413, { ok: false });
 
+  // Limite de envios por pessoa (3 por minuto). Se o recurso não existir, segue sem limite.
+  if (env.LIMITE_ENVIOS) {
+    try {
+      const chave = request.headers.get('CF-Connecting-IP') || 'desconhecido';
+      const { success } = await env.LIMITE_ENVIOS.limit({ key: chave });
+      if (!success) return json(429, { ok: false, limite: true });
+    } catch {
+      // falha do limitador não deve derrubar o formulário
+    }
+  }
+
   let texto;
   try {
     texto = await request.text();
