@@ -1,5 +1,5 @@
 // Recebe o formulário do site e entrega por e-mail (Resend) na caixa do Mauro.
-// Roda na Cloudflare (Pages Functions). Variáveis secretas, configuradas no painel:
+// Roda na Cloudflare (Worker, chamado por src/worker.js). Variáveis secretas, configuradas no painel:
 //   RESEND_API_KEY  chave da conta Resend
 //   DESTINO_EMAIL   e-mail que recebe os contatos (o mesmo e-mail da conta Resend)
 
@@ -34,7 +34,7 @@ const escapar = (s) =>
 const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
 const TELEFONE = /^[0-9+()\-.\s]{8,25}$/;
 
-export async function onRequestPost({ request, env }) {
+export async function tratarContato(request, env) {
   // Só aceita envios vindos do próprio site.
   const origem = request.headers.get('Origin');
   if (origem && new URL(origem).host !== new URL(request.url).host) {
@@ -111,7 +111,3 @@ export async function onRequestPost({ request, env }) {
   if (!resposta.ok) return json(502, { ok: false });
   return json(200, { ok: true });
 }
-
-// Qualquer outro método recebe 405.
-export const onRequest = () =>
-  new Response(null, { status: 405, headers: { Allow: 'POST' } });

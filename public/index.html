@@ -470,7 +470,7 @@ class Component extends DCLogic {
       showSent: this.state.status === 'sent',
       showError: this.state.status === 'error',
       sendLabel: this.state.status === 'sending' ? 'Enviando...' : 'Enviar mensagem',
-      // O envio por e-mail é feito pela função functions/api/contato.js (Cloudflare Pages + Resend).
+      // O envio por e-mail é feito pela função src/contato.js (Cloudflare Worker + Resend).
       // A validação de verdade fica no servidor; aqui só há validação básica.
       submit: async (e) => {
         e.preventDefault();
