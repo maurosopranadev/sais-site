@@ -24,9 +24,13 @@ Abra um servidor local dentro desta pasta e acesse `Main.dc.html` pelo navegador
 python -I -m http.server 8000
 ```
 
+## Formulário
+
+`functions/api/contato.js` recebe o formulário, valida no servidor e entrega por e-mail pelo Resend. Variáveis secretas (configuradas no painel da Cloudflare, nunca no repositório): `RESEND_API_KEY` e `DESTINO_EMAIL` (o mesmo e-mail da conta Resend, porque sem domínio próprio o Resend só envia para ele).
+
 ## Antes de publicar
 
-- Definir o serviço de e-mail do formulário e criar o endpoint `/api/contato`.
+- Criar a conta no Resend, gerar a chave e configurar as duas variáveis na Cloudflare.
 - Renomear `Main.dc.html` para `index.html` e ajustar os links de volta ao início.
 - Criar `robots.txt` e `sitemap.xml` com o endereço final.
 - Configurar headers de segurança e cache na hospedagem.
