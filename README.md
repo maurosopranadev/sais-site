@@ -40,8 +40,14 @@ python -I -m http.server 8000
 
 `src/contato.js` recebe o formulário, valida no servidor e entrega por e-mail pelo Resend. Variáveis secretas (configuradas no painel da Cloudflare, nunca no repositório): `RESEND_API_KEY` e `DESTINO_EMAIL` (o mesmo e-mail da conta Resend, porque sem domínio próprio o Resend só envia para ele).
 
+Proteções do envio: campo-isca anti-robô, checagem de que o pedido vem do próprio site, limite de tamanho e limite de 3 envios por minuto por pessoa (`ratelimits` no `wrangler.jsonc`, recurso do próprio Worker). Se o limitador falhar, o formulário continua enviando.
+
+## Cache
+
+`css/*` e `js/*` são sempre revalidados (`no-cache` no `_headers`), para uma mudança de visual aparecer na hora. Fontes e imagens ficam em cache por 7 dias.
+
 ## Antes de divulgar
 
-- Configurar as duas variáveis secretas no Worker e fazer um envio real de teste.
+- Apagar no Resend a chave de teste antiga (`Onboarding`).
 - Criar `sitemap.xml`, o `canonical` e as tags `og:url` e `og:image` quando o endereço final estiver definido.
-- Criar a regra de limite de envios (WAF da Cloudflare) para `/api/contato`.
+- Quando houver domínio próprio: criar também a regra de limite de envios no WAF da Cloudflare (ela não vale para o endereço `workers.dev`).
