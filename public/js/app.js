@@ -466,7 +466,7 @@
   });
   paisSel.addEventListener("change", function () {
     ddiInp.hidden = paisSel.value !== "OUT";
-    telInp.placeholder = ehBR() ? "(77) 98133-0190" : "Número com DDD/cidade";
+    telInp.placeholder = ehBR() ? "" : "Número com DDD/cidade";
     telInp.maxLength = ehBR() ? 16 : 20;
     telInp.value = ehBR() ? maskBR(soDigitos(telInp.value)) : soDigitos(telInp.value);
     if (paisSel.value === "OUT") ddiInp.focus();
@@ -533,7 +533,7 @@
       if (!er.duro) emailJaAvisado = email;
     }
     else if (tel === null) msg = ehBR()
-      ? "Esse telefone não parece válido. Use o DDD e o número, por exemplo (77) 98133-0190."
+      ? "Esse telefone não parece válido. Use o DDD e o número, por exemplo (11) 91234-5678."
       : "Esse telefone não parece válido. Confira o país e o número.";
     else if (semTel.checked && !email) msg = "Para eu responder, informe um e-mail válido.";
     else if (!email && !tel) msg = "Informe um telefone ou um e-mail válido, para eu conseguir responder.";
