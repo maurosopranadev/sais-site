@@ -1,0 +1,6 @@
+project_id = "klqpjgifvjuomxqaitbn"
+
+# Formulário público do site: não há usuário logado, então não há JWT para verificar.
+# A defesa está no código da função (origem, limite de envios e validação) e na RLS fechada.
+[functions.contato]
+verify_jwt = false

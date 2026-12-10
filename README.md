@@ -7,7 +7,8 @@ Landing page, política de privacidade e página 404 da Soprana AI Solutions. Re
 ```
 wrangler.jsonc       configuração do Worker (nome, pasta pública, rota /api/*)
 src/worker.js        ponto de entrada: /api/contato vai para o formulário, o resto para public/
-src/contato.js       valida o formulário e envia o e-mail pelo Resend
+src/contato.js       formulário antigo (Worker + Resend); sai depois de validar o novo
+supabase/            banco e Edge Function do formulário (migrações SQL, função `contato`, config)
 public/              tudo o que vai ao ar
   index.html         página principal (HTML puro, sem framework)
   privacidade.html   política de privacidade
@@ -15,8 +16,8 @@ public/              tudo o que vai ao ar
   css/site.css       estilos da página principal
   css/fonts.css      fontes hospedadas no próprio site
   fonts/             Archivo e IBM Plex Mono (latin, woff2) e a nota de licença
-  js/app.js          animações, seções interativas e envio do formulário
-  js/origem.js       origem do contato (UTMs) para a mensagem do WhatsApp
+  js/app.js          animações, seções interativas, modal do formulário e envio
+  js/origem.js       origem do contato (UTMs): mensagem do WhatsApp e formulário
   assets/            logo e foto em WebP
   _headers           headers de segurança (CSP etc.) e cache, lidos pela Cloudflare
   robots.txt
@@ -29,7 +30,7 @@ Só o conteúdo de `public/` é publicado. Código do servidor e documentação 
 
 ## Ver no computador
 
-Abra um servidor local dentro de `public/` e acesse pelo navegador (abrir o arquivo direto pode não funcionar). O formulário só envia de verdade na Cloudflare.
+Abra um servidor local dentro de `public/` e acesse pelo navegador (abrir o arquivo direto pode não funcionar). O formulário só envia de verdade nos endereços publicados (a Edge Function aceita apenas a origem do site).
 
 ```powershell
 cd public
@@ -38,13 +39,17 @@ python -I -m http.server 8000
 
 ## Formulário
 
-`src/contato.js` recebe o formulário, valida no servidor e entrega por e-mail pelo Resend. Variáveis secretas (configuradas no painel da Cloudflare, nunca no repositório): `RESEND_API_KEY` e `DESTINO_EMAIL` (o mesmo e-mail da conta Resend, porque sem domínio próprio o Resend só envia para ele).
+O formulário abre em um modal. O navegador chama direto a Edge Function `contato` do Supabase (`supabase/functions/contato`), que valida, grava na tabela `contatos` (com UTMs e domínio de origem) e avisa por e-mail pelo Resend. Segredos da função (painel do Supabase, nunca no repositório): `RESEND_API_KEY`, `DESTINO_EMAIL` (o mesmo e-mail da conta Resend, porque sem domínio próprio o Resend só envia para ele) e `IP_HASH_SECRET`.
 
-Proteções do envio: campo-isca anti-robô, checagem de que o pedido vem do próprio site, limite de tamanho e limite de 3 envios por minuto por pessoa (`ratelimits` no `wrangler.jsonc`, recurso do próprio Worker). Se o limitador falhar, o formulário continua enviando.
+- **RLS:** as tabelas `contatos` e `limites_envio` têm RLS ligada e forçada, sem permissão para `anon` e `authenticated`. Só a função (chave secreta) lê e escreve. A chave pública não consegue ler nem inserir (testado).
+- **Limite de envios:** contado no próprio banco (função `consumir_limite`, atômica): 3 por minuto e 10 por hora por pessoa, mais 80 por dia no total, para proteger o plano gratuito do Resend. O IP vira um código (HMAC com segredo); o IP em si não é gravado.
+- **Validação:** o servidor decide. Telefone pela biblioteca `libphonenumber-js` (Brasil como padrão, exterior aceito, gravado em formato E.164); e-mail com formato e checagem de domínio. É preciso informar telefone ou e-mail; marcando "prefiro não informar telefone", o e-mail é obrigatório.
+- **Outros:** campo-isca anti-robô, checagem de origem (CORS e `Origin`), limite de tamanho e retenção de 1 mês (`dados_expiram_em`).
+- Limitação do plano gratuito do Supabase: o projeto pausa por inatividade e, pausado, o formulário para.
 
 ## Endereços
 
-O site roda no Worker `sais` (`sais.soprana-dev.workers.dev`). O endereço oficial e divulgado é `https://sais.pages.dev`, um projeto do Cloudflare Pages que só repassa tudo ao Worker (criado porque o curso pede `.pages.dev`). Canonical, sitemap e imagem de prévia usam o `pages.dev`. O Worker aceita envios do formulário vindos dos dois endereços (`HOSTS_EXTRAS` em `src/contato.js`). Se o Worker for renomeado ou apagado, o `pages.dev` para junto.
+O site roda no Worker `sais` (`sais.soprana-dev.workers.dev`). O endereço oficial e divulgado é `https://sais.pages.dev`, um projeto do Cloudflare Pages que só repassa tudo ao Worker (criado porque o curso pede `.pages.dev`). Canonical, sitemap e imagem de prévia usam o `pages.dev`. A Edge Function aceita envios dos dois endereços (lista `ORIGENS_PERMITIDAS`). Se o Worker for renomeado ou apagado, o `pages.dev` para junto.
 
 ## Cache
 

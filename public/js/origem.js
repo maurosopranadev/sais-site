@@ -22,6 +22,23 @@
   }
   window.saisOrigem = origem;
 
+  /* UTMs e domínio de origem para o formulário (sem cookies nem storage: lidos da URL no momento do envio). */
+  window.saisUtms = function () {
+    var out = {};
+    try {
+      var p = new URLSearchParams(location.search);
+      KEYS.forEach(function (k) {
+        var v = p.get(k);
+        if (v) out[k] = v.slice(0, 100);
+      });
+      if (document.referrer) {
+        var h = new URL(document.referrer).hostname;
+        if (h && h !== location.hostname) out.referrer_host = h.slice(0, 100);
+      }
+    } catch (e) {}
+    return out;
+  };
+
   function marcar(ev) {
     var el = ev.target && ev.target.closest ? ev.target.closest('a[data-wa]') : null;
     if (!el) return;

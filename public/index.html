@@ -269,7 +269,7 @@
         </div>
       </div>
     </div>
-    <p style="margin-top:30px" class="reveal"><a class="btn" href="#contato" data-nav>Tirar uma dúvida comigo <span class="arr">→</span></a></p>
+    <p style="margin-top:30px" class="reveal"><button class="btn" type="button" data-open-form>Tirar uma dúvida comigo <span class="arr">→</span></button></p>
   </div>
 </section>
 
@@ -280,78 +280,96 @@
       <p class="label">07 // Contato</p>
       <h2>Conte o que você precisa</h2>
       <p class="lead" style="margin-top:16px">Se você ainda não sabe dar nome ao problema, tudo bem. Descreva com as suas palavras o que está difícil, lento ou repetitivo. A partir daí, a conversa transforma isso em um plano.</p>
-      <div class="contact-wa">
-        <a class="btn" data-wa href="https://wa.me/5577981330190?text=Oi!%20Vim%20pelo%20site%20da%20Soprana%20AI%20Solutions%20e%20gostaria%20de%20conversar%20sobre%20IA." target="_blank" rel="noopener">Chamar no WhatsApp <span class="arr">→</span></a>
-        <p>Respondo em até 24 horas.</p>
-        <p>Prefere escrever? Preencha o formulário: ele chega direto no meu e-mail.</p>
-      </div>
+      <p class="contact-fine">Respondo em até 24 horas.</p>
     </div>
-    <div class="form-card reveal">
-      <div id="form-wrap">
-        <div class="form-steps" aria-hidden="true">
-          <span class="fs on" id="fs-1"><b>1</b> Seus dados</span>
-          <span class="bar"><i id="fs-bar"></i></span>
-          <span class="fs" id="fs-2"><b>2</b> O problema</span>
-        </div>
-        <form id="contact-form" novalidate>
-          <div class="hp" aria-hidden="true"><label for="f-site">Não preencha este campo</label><input id="f-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-          <div class="fstep on" id="fstep-1">
-            <div class="field">
-              <label for="f-nome">Nome completo</label>
-              <input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="100" required>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="f-email">E-mail</label>
-                <input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required>
-              </div>
-              <div class="field">
-                <label for="f-tel">Telefone ou WhatsApp</label>
-                <input id="f-tel" name="telefone" type="tel" autocomplete="tel" maxlength="25">
-              </div>
-            </div>
-            <div class="field">
-              <label for="f-tipo">Com o que você quer ajuda?</label>
-              <select id="f-tipo" name="tipo" required>
-                <option value="Não sei por onde começar">Não sei por onde começar</option>
-                <option value="Escolher ou aprender a usar ferramentas de IA">Escolher ou aprender a usar ferramentas de IA</option>
-                <option value="Atendimento automático (chatbot)">Atendimento automático (chatbot)</option>
-                <option value="Assistente com os meus documentos (RAG)">Assistente com os meus documentos (RAG)</option>
-                <option value="Agente de IA">Agente de IA</option>
-                <option value="Automação de tarefas">Automação de tarefas</option>
-                <option value="Outro assunto">Outro assunto</option>
-              </select>
-            </div>
-            <p class="form-err" id="err-1" role="alert">Preencha o nome e um e-mail válido. Se informar telefone, use só números.</p>
-            <div class="form-actions">
-              <button class="btn" type="button" id="to-step-2">Continuar <span class="arr">→</span></button>
-            </div>
-          </div>
-          <div class="fstep" id="fstep-2">
-            <div class="field">
-              <label for="f-msg">Qual é o problema?</label>
-              <textarea id="f-msg" name="mensagem" maxlength="2000" required placeholder="Ex.: perco horas por semana respondendo as mesmas perguntas de clientes."></textarea>
-            </div>
-            <p class="form-err" id="err-2" role="alert">Conte um pouco do problema para enviar.</p>
-            <p class="form-err" id="err-send" role="alert">Não consegui enviar agora. Tente de novo ou me chame no WhatsApp.</p>
-            <div class="form-actions">
-              <button class="btn btn--ghost" type="button" id="to-step-1">← Voltar</button>
-              <button class="btn" type="submit" id="send-btn">Enviar mensagem</button>
-            </div>
-            <p class="form-fine">Respondo em até 24 horas. Seus dados serão usados apenas para responder a este contato. <a href="/privacidade">Política de privacidade</a>.</p>
-          </div>
-        </form>
+    <div class="contact-cards reveal">
+      <div class="contact-card">
+        <h3>WhatsApp</h3>
+        <p>A forma mais rápida de falar comigo.</p>
+        <a class="btn" data-wa href="https://wa.me/5577981330190?text=Oi!%20Vim%20pelo%20site%20da%20Soprana%20AI%20Solutions%20e%20gostaria%20de%20conversar%20sobre%20IA." target="_blank" rel="noopener">Chamar no WhatsApp <span class="arr">→</span></a>
       </div>
-      <div id="sent-wrap" class="summary-box" hidden>
-        <h3 tabindex="-1" id="sent-title">Mensagem enviada</h3>
-        <p>Recebi o seu contato. Respondo em até 24 horas, pelo e-mail ou telefone que você informou.</p>
-        <div class="summary-actions">
-          <button type="button" class="btn btn--ghost" id="again-btn">Enviar outra mensagem</button>
-        </div>
+      <div class="contact-card">
+        <h3>Formulário</h3>
+        <p>Prefere escrever? Preencha o formulário e eu respondo pelo contato que você deixar.</p>
+        <button class="btn btn--ghost" type="button" data-open-form>Preencher formulário <span class="arr">→</span></button>
       </div>
     </div>
   </div>
 </section>
+
+<dialog id="form-modal" class="modal" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <button class="modal-close" type="button" id="modal-close" aria-label="Fechar formulário">×</button>
+    <h2 class="modal-title" id="modal-title">Fale comigo</h2>
+    <div id="form-wrap">
+      <div class="form-steps" aria-hidden="true">
+        <span class="fs on" id="fs-1"><b>1</b> Seus dados</span>
+        <span class="bar"><i id="fs-bar"></i></span>
+        <span class="fs" id="fs-2"><b>2</b> O problema</span>
+      </div>
+      <form id="contact-form" novalidate>
+        <div class="hp" aria-hidden="true"><label for="f-site">Não preencha este campo</label><input id="f-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="fstep on" id="fstep-1">
+          <div class="field">
+            <label for="f-nome">Nome completo</label>
+            <input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail <span class="opt" id="email-req">(ou telefone abaixo)</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="254">
+          </div>
+          <div class="field">
+            <label for="f-tel">Telefone ou WhatsApp</label>
+            <div class="tel-row">
+              <select id="f-pais" name="pais" aria-label="País do telefone"></select>
+              <input id="f-ddi" name="ddi" type="text" inputmode="numeric" maxlength="4" placeholder="DDI" aria-label="Código do país (DDI)" hidden>
+              <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(77) 98133-0190">
+            </div>
+            <label class="check"><input type="checkbox" id="f-sem-tel" name="sem_telefone"> Prefiro não informar telefone/WhatsApp</label>
+            <p class="field-note" id="sem-tel-note" hidden>Sem telefone, vou responder por e-mail. Por isso o e-mail é obrigatório.</p>
+          </div>
+          <div class="field">
+            <label for="f-tipo">Com o que você quer ajuda?</label>
+            <select id="f-tipo" name="tipo" required>
+              <option value="Não sei por onde começar">Não sei por onde começar</option>
+              <option value="Escolher ou aprender a usar ferramentas de IA">Escolher ou aprender a usar ferramentas de IA</option>
+              <option value="Atendimento automático (chatbot)">Atendimento automático (chatbot)</option>
+              <option value="Assistente com os meus documentos (RAG)">Assistente com os meus documentos (RAG)</option>
+              <option value="Agente de IA">Agente de IA</option>
+              <option value="Automação de tarefas">Automação de tarefas</option>
+              <option value="Outro assunto">Outro assunto</option>
+            </select>
+          </div>
+          <p class="form-err" id="err-1" role="alert"></p>
+          <div class="form-actions">
+            <button class="btn" type="button" id="to-step-2">Continuar <span class="arr">→</span></button>
+          </div>
+        </div>
+        <div class="fstep" id="fstep-2">
+          <div class="field">
+            <label for="f-msg">Qual é o problema?</label>
+            <textarea id="f-msg" name="mensagem" maxlength="2000" required placeholder="Ex.: perco horas por semana respondendo as mesmas perguntas de clientes."></textarea>
+          </div>
+          <p class="form-err" id="err-2" role="alert">Conte um pouco do problema para enviar.</p>
+          <p class="form-err" id="err-send" role="alert">Não consegui enviar agora. Tente de novo ou me chame no WhatsApp.</p>
+          <div class="form-actions">
+            <button class="btn btn--ghost" type="button" id="to-step-1">← Voltar</button>
+            <button class="btn" type="submit" id="send-btn">Enviar mensagem</button>
+          </div>
+          <p class="form-fine">Respondo em até 24 horas. Seus dados serão usados apenas para responder a este contato. <a href="/privacidade">Política de privacidade</a>.</p>
+        </div>
+      </form>
+    </div>
+    <div id="sent-wrap" class="summary-box" hidden>
+      <h3 tabindex="-1" id="sent-title">Mensagem enviada</h3>
+      <p>Recebi o seu contato. Respondo em até 24 horas, pelo e-mail ou telefone que você informou.</p>
+      <div class="summary-actions">
+        <button type="button" class="btn" id="sent-close">Fechar</button>
+        <button type="button" class="btn btn--ghost" id="again-btn">Enviar outra mensagem</button>
+      </div>
+    </div>
+  </div>
+</dialog>
 </main>
 
 <footer class="site-footer">

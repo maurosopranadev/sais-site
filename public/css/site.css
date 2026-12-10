@@ -511,6 +511,46 @@ body.noanim .hero-el{transform:none;animation:none}
 body.noanim .reveal{opacity:1;transform:none;transition:none}
 
 /* ---------- responsivo ---------- */
+/* ---------- contato: cartões e modal do formulário ---------- */
+.contact-fine{margin:18px 0 0;color:var(--muted);font-size:15.5px}
+.contact-cards{display:grid;gap:18px}
+.contact-card{
+  border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px);
+  background:linear-gradient(180deg,rgba(6,26,77,.85),rgba(2,8,30,.94));
+  box-shadow:0 24px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:12px;align-items:flex-start;
+}
+.contact-card h3{font-size:22px;margin:0}
+.contact-card p{margin:0;color:var(--muted);font-size:15.5px}
+.modal{
+  border:0;padding:0;background:transparent;color:var(--ink);
+  width:min(560px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);margin:auto;overflow:visible;
+}
+.modal::backdrop{background:rgba(1,4,18,.78);backdrop-filter:blur(3px)}
+.modal[open]{animation:modalIn .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.modal-card{
+  position:relative;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,34px);
+  background:linear-gradient(180deg,rgba(6,26,77,.97),rgba(2,8,30,.99));
+  box-shadow:0 30px 70px rgba(0,0,0,.6);max-height:calc(100dvh - 20px);overflow-y:auto;overflow-x:hidden;
+}
+.modal-title{font-size:24px;margin:0 40px 16px 0}
+.modal-close{
+  position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(1,6,26,.7);color:var(--ink);font-size:26px;line-height:1;cursor:pointer;
+}
+.modal-close:hover,.modal-close:focus-visible{border-color:var(--cyan);color:var(--cyan)}
+.field .opt{font-weight:400;color:var(--faint);font-size:13px}
+.tel-row{display:flex;gap:10px}
+.tel-row select{width:auto;flex:0 0 46%;min-width:0;padding-left:10px;padding-right:6px}
+.tel-row #f-ddi{width:78px;flex:0 0 auto}
+.tel-row #f-tel{flex:1;min-width:0}
+.check{display:flex!important;align-items:center;gap:10px;margin:12px 0 0;font-weight:400!important;color:var(--muted);cursor:pointer}
+.check input{width:20px!important;min-height:20px!important;height:20px;padding:0!important;accent-color:var(--cyan);flex:0 0 auto}
+.field-note{margin:8px 0 0;color:var(--cyan);font-size:14px}
+.field input:disabled{opacity:.45;cursor:not-allowed}
+.field .invalid{border-color:#ff8a8a}
+@media (prefers-reduced-motion:reduce){.modal[open]{animation:none}}
+
 @media (max-width:1020px){
   .hero-grid{grid-template-columns:minmax(0,1fr)}
   .hero-grid>div{min-width:0}

@@ -411,13 +411,110 @@
   }
   fillTerm(TERMS[0]);
 
-  /* ================= contato ================= */
+  /* ================= contato (modal) ================= */
+  var SUPABASE_FN = "https://klqpjgifvjuomxqaitbn.supabase.co/functions/v1/contato";
+  var modal = document.getElementById("form-modal");
   var form = document.getElementById("contact-form");
   var fstep1 = document.getElementById("fstep-1");
   var fstep2 = document.getElementById("fstep-2");
   var err1 = document.getElementById("err-1");
   var err2 = document.getElementById("err-2");
   var tipoSel = document.getElementById("f-tipo");
+  var paisSel = document.getElementById("f-pais");
+  var ddiInp = document.getElementById("f-ddi");
+  var telInp = document.getElementById("f-tel");
+  var emailInp = document.getElementById("f-email");
+  var semTel = document.getElementById("f-sem-tel");
+  var semTelNote = document.getElementById("sem-tel-note");
+  var emailReq = document.getElementById("email-req");
+  var lastOpener = null;
+
+  /* países: [ISO, nome, DDI]. "OUT" deixa a pessoa digitar o DDI. */
+  var PAISES = [
+    ["BR", "Brasil", "55"], ["PT", "Portugal", "351"], ["US", "Estados Unidos / Canadá", "1"],
+    ["AR", "Argentina", "54"], ["PY", "Paraguai", "595"], ["UY", "Uruguai", "598"], ["CL", "Chile", "56"],
+    ["BO", "Bolívia", "591"], ["PE", "Peru", "51"], ["CO", "Colômbia", "57"], ["VE", "Venezuela", "58"],
+    ["EC", "Equador", "593"], ["MX", "México", "52"], ["ES", "Espanha", "34"], ["FR", "França", "33"],
+    ["DE", "Alemanha", "49"], ["IT", "Itália", "39"], ["GB", "Reino Unido", "44"], ["IE", "Irlanda", "353"],
+    ["CH", "Suíça", "41"], ["NL", "Países Baixos", "31"], ["BE", "Bélgica", "32"], ["JP", "Japão", "81"],
+    ["CN", "China", "86"], ["IN", "Índia", "91"], ["AU", "Austrália", "61"], ["AE", "Emirados Árabes", "971"],
+    ["AO", "Angola", "244"], ["MZ", "Moçambique", "258"], ["OUT", "Outro país", ""]
+  ];
+  PAISES.forEach(function (p) {
+    var o = document.createElement("option");
+    o.value = p[0];
+    o.textContent = p[0] === "OUT" ? p[1] : p[1] + " +" + p[2];
+    paisSel.appendChild(o);
+  });
+  paisSel.value = "BR";
+
+  var DDD_BR = "11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99".split(" ");
+
+  function soDigitos(v) { return String(v || "").replace(/\D/g, ""); }
+  function ehBR() { return paisSel.value === "BR"; }
+
+  function maskBR(d) {
+    d = d.slice(0, 11);
+    if (d.length <= 2) return d.length ? "(" + d : "";
+    var ddd = "(" + d.slice(0, 2) + ") ";
+    var r = d.slice(2);
+    if (d.length <= 10) return ddd + r.slice(0, 4) + (r.length > 4 ? "-" + r.slice(4) : "");
+    return ddd + r.slice(0, 5) + "-" + r.slice(5);
+  }
+  telInp.addEventListener("input", function () {
+    if (ehBR()) telInp.value = maskBR(soDigitos(telInp.value));
+  });
+  paisSel.addEventListener("change", function () {
+    ddiInp.hidden = paisSel.value !== "OUT";
+    telInp.placeholder = ehBR() ? "(77) 98133-0190" : "Número com DDD/cidade";
+    telInp.maxLength = ehBR() ? 16 : 20;
+    telInp.value = ehBR() ? maskBR(soDigitos(telInp.value)) : soDigitos(telInp.value);
+    if (paisSel.value === "OUT") ddiInp.focus();
+  });
+  ddiInp.addEventListener("input", function () { ddiInp.value = soDigitos(ddiInp.value).slice(0, 4); });
+
+  function atualizarSemTel() {
+    var off = semTel.checked;
+    telInp.disabled = off; paisSel.disabled = off; ddiInp.disabled = off;
+    semTelNote.hidden = !off;
+    emailReq.textContent = off ? "(obrigatório)" : "(ou telefone abaixo)";
+    if (off) telInp.value = "";
+  }
+  semTel.addEventListener("change", atualizarSemTel);
+
+  /* Validação leve no navegador; a validação forte fica no servidor. Devolve o telefone em +DDI... ou "" / null. */
+  function telefoneCompleto() {
+    var d = soDigitos(telInp.value);
+    if (!d) return "";
+    if (ehBR()) {
+      if (d.charAt(0) === "0") d = d.slice(1);
+      if (DDD_BR.indexOf(d.slice(0, 2)) === -1) return null;
+      var resto = d.slice(2);
+      var ok = (resto.length === 9 && resto.charAt(0) === "9") || (resto.length === 8 && /^[2-5]/.test(resto));
+      return ok ? "+55" + d : null;
+    }
+    var ddi = paisSel.value === "OUT" ? soDigitos(ddiInp.value) : PAISES.filter(function (p) { return p[0] === paisSel.value; })[0][2];
+    if (!ddi || d.length < 7 || d.length > 14 || (ddi + d).length > 15) return null;
+    return "+" + ddi + d;
+  }
+  function emailOk(v) { return v.length <= 254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v); }
+
+  function validarEtapa1() {
+    var nome = document.getElementById("f-nome").value.trim();
+    var email = emailInp.value.trim();
+    var tel = semTel.checked ? "" : telefoneCompleto();
+    var msg = "";
+    if (nome.length < 2) msg = "Preencha o seu nome.";
+    else if (email && !emailOk(email)) msg = "Esse e-mail não parece válido. Confira se há erro de digitação.";
+    else if (tel === null) msg = ehBR()
+      ? "Esse telefone não parece válido. Use o DDD e o número, por exemplo (77) 98133-0190."
+      : "Esse telefone não parece válido. Confira o país e o número.";
+    else if (semTel.checked && !email) msg = "Para eu responder, informe um e-mail válido.";
+    else if (!email && !tel) msg = "Informe um telefone ou um e-mail válido, para eu conseguir responder.";
+    err1.textContent = msg;
+    err1.classList.toggle("show", !!msg);
+    return !msg;
+  }
 
   function setStep(n, back) {
     fstep1.classList.toggle("on", n === 1);
@@ -428,73 +525,110 @@
     document.getElementById("fs-bar").style.width = n === 1 ? "50%" : "100%";
   }
   document.getElementById("to-step-2").addEventListener("click", function () {
-    var nome = document.getElementById("f-nome").value.trim();
-    var email = document.getElementById("f-email").value.trim();
-    var tel = document.getElementById("f-tel").value.trim();
-    var ok = nome.length > 1 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && (!tel || /^[0-9+()\-.\s]{8,25}$/.test(tel));
-    err1.classList.toggle("show", !ok);
-    if (!ok) return;
-    hudTransition(900, "Etapa 1 concluída", function () {
-      setStep(2, false);
-      document.getElementById("f-msg").focus();
-    });
+    if (!validarEtapa1()) return;
+    setStep(2, false);
+    document.getElementById("f-msg").focus();
   });
   document.getElementById("to-step-1").addEventListener("click", function () { setStep(1, true); });
   /* Enter na etapa 1 avança para a etapa 2 (em vez de tentar enviar o formulário) */
   fstep1.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" && e.target && e.target.tagName === "INPUT") {
+    if (e.key === "Enter" && e.target && e.target.tagName === "INPUT" && e.target.type !== "checkbox") {
       e.preventDefault();
       document.getElementById("to-step-2").click();
     }
   });
-
-  function prefillAndGo(tipo) {
-    var found = false;
-    for (var i = 0; i < tipoSel.options.length; i++) {
-      if (tipoSel.options[i].value === tipo) { found = true; break; }
-    }
-    if (found) tipoSel.value = tipo;
-    hudTransition(900, "Preparando formulário", function () { goTo("#contato"); });
-  }
 
   var formWrap = document.getElementById("form-wrap");
   var sentWrap = document.getElementById("sent-wrap");
   var sendBtn = document.getElementById("send-btn");
   var errSend = document.getElementById("err-send");
   var sending = false;
-  function val(name) {
-    var el = form.elements[name];
-    return el && el.value ? el.value.trim() : "";
+
+  function openForm(tipo, opener) {
+    if (tipo) {
+      for (var i = 0; i < tipoSel.options.length; i++) {
+        if (tipoSel.options[i].value === tipo) { tipoSel.value = tipo; break; }
+      }
+    }
+    lastOpener = opener || document.activeElement;
+    if (typeof modal.showModal === "function") {
+      if (!modal.open) modal.showModal();
+    } else {
+      modal.setAttribute("open", "");
+    }
+    document.getElementById("f-nome").focus();
   }
+  function closeForm() {
+    if (modal.open && modal.close) modal.close(); else modal.removeAttribute("open");
+  }
+  modal.addEventListener("close", function () {
+    if (lastOpener && lastOpener.focus) lastOpener.focus();
+  });
+  /* clique no fundo escuro fecha */
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeForm(); });
+  document.getElementById("modal-close").addEventListener("click", closeForm);
+  document.getElementById("sent-close").addEventListener("click", closeForm);
+  document.querySelectorAll("[data-open-form]").forEach(function (b) {
+    b.addEventListener("click", function () { openForm(null, b); });
+  });
+  function prefillAndGo(tipo) { openForm(tipo, document.getElementById("svc-cta")); }
+
   function showSent() {
     formWrap.hidden = true;
     sentWrap.hidden = false;
     document.getElementById("sent-title").focus();
   }
+  function val(name) {
+    var el = form.elements[name];
+    return el && el.value ? el.value.trim() : "";
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (sending) return;
+    if (!validarEtapa1()) { setStep(1, true); return; }
     var msg = val("mensagem");
     err2.classList.toggle("show", msg.length < 3);
     errSend.classList.remove("show");
     if (msg.length < 3) return;
     if (val("website")) { showSent(); return; } /* campo isca preenchido: provável robô */
+    var corpo = {
+      nome: val("nome"), email: val("email"),
+      telefone: semTel.checked ? "" : (telefoneCompleto() || ""),
+      sem_telefone: semTel.checked,
+      tipo: val("tipo"), mensagem: msg
+    };
+    var utms = window.saisUtms ? window.saisUtms() : {};
+    Object.keys(utms).forEach(function (k) { corpo[k] = utms[k]; });
     sending = true;
     sendBtn.disabled = true;
     sendBtn.textContent = "Enviando...";
-    fetch("/api/contato", {
+    fetch(SUPABASE_FN, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        nome: val("nome"), email: val("email"), telefone: val("telefone"),
-        tipo: val("tipo"), mensagem: msg,
-        origem: window.saisOrigem ? window.saisOrigem() : "site"
-      })
+      body: JSON.stringify(corpo)
     }).then(function (r) {
+      if (r.status === 429) {
+        errSend.textContent = "Muitas tentativas em pouco tempo. Aguarde um pouco e tente de novo, ou me chame no WhatsApp.";
+        throw new Error("limite");
+      }
+      if (r.status === 422) {
+        return r.json().then(function (j) {
+          var c = j && j.campo;
+          setStep(1, true);
+          err1.textContent = c === "email" ? "Esse e-mail não parece válido. Confira se há erro de digitação."
+            : c === "telefone" ? "Esse telefone não parece válido. Confira o país e o número."
+            : "Confira os seus dados: preciso de um telefone ou e-mail válido.";
+          err1.classList.add("show");
+          throw new Error("validacao");
+        });
+      }
       if (!r.ok) throw new Error("http " + r.status);
       showSent();
-    }).catch(function () {
-      errSend.classList.add("show");
+    }).catch(function (e) {
+      if (e.message !== "validacao") {
+        if (e.message !== "limite") errSend.textContent = "Não consegui enviar agora. Tente de novo ou me chame no WhatsApp.";
+        errSend.classList.add("show");
+      }
     }).then(function () {
       sending = false;
       sendBtn.disabled = false;
@@ -503,6 +637,9 @@
   });
   document.getElementById("again-btn").addEventListener("click", function () {
     form.reset();
+    paisSel.value = "BR"; ddiInp.hidden = true;
+    atualizarSemTel();
+    err1.classList.remove("show");
     setStep(1, true);
     sentWrap.hidden = true;
     formWrap.hidden = false;

@@ -52,10 +52,11 @@ ul{padding-left:22px;display:flex;flex-direction:column;gap:6px}
   <section>
     <h2>Quais dados eu recebo</h2>
     <ul>
-      <li>Pelo formulário do site: nome, e-mail, telefone ou WhatsApp (opcional), o tipo de ajuda que você procura, a sua mensagem e a origem do contato, que é de onde você chegou ao site quando o link traz essa informação.</li>
+      <li>Pelo formulário do site: nome, e-mail e telefone ou WhatsApp (você precisa informar pelo menos um dos dois, para eu conseguir responder), o tipo de ajuda que você procura, a sua mensagem e a origem do contato, que é de onde você chegou ao site: os parâmetros do link (os chamados UTM, como a rede social ou a campanha) e o endereço do site de onde você veio, quando existirem.</li>
       <li>Pelo WhatsApp ou pelo Instagram: o que você escrever e o número ou o perfil que você usar.</li>
     </ul>
     <p>O site não usa cookies nem ferramentas de análise de acesso, e as fontes de letra são hospedadas no próprio site, sem consultar o Google. A hospedagem pode registrar dados técnicos de acesso, como o endereço IP, por motivos de segurança e de funcionamento.</p>
+    <p>Para evitar abuso do formulário (envios em excesso), o endereço IP é transformado em um código que não permite descobrir o IP original, e só esse código é usado para contar os envios. O endereço IP em si não fica guardado junto com o seu contato.</p>
   </section>
 
   <section>
@@ -66,8 +67,9 @@ ul{padding-left:22px;display:flex;flex-direction:column;gap:6px}
   <section>
     <h2>Quem mais tem acesso</h2>
     <ul>
-      <li>Cloudflare, que hospeda o site e recebe o formulário.</li>
-      <li>Serviço de envio de e-mail, que entrega o formulário na minha caixa de entrada: Resend.</li>
+      <li>Cloudflare, que hospeda o site.</li>
+      <li>Supabase, que recebe o formulário e guarda o seu contato em um banco de dados protegido, localizado na região de São Paulo.</li>
+      <li>Serviço de envio de e-mail, que avisa a minha caixa de entrada sobre o novo contato: Resend.</li>
       <li>WhatsApp e Instagram (Meta), se você falar comigo por lá.</li>
     </ul>
     <p>Alguns desses serviços ficam fora do Brasil, então os seus dados podem ser tratados em outros países, apenas no que for necessário para o serviço funcionar.</p>
