@@ -42,6 +42,10 @@ python -I -m http.server 8000
 
 Proteções do envio: campo-isca anti-robô, checagem de que o pedido vem do próprio site, limite de tamanho e limite de 3 envios por minuto por pessoa (`ratelimits` no `wrangler.jsonc`, recurso do próprio Worker). Se o limitador falhar, o formulário continua enviando.
 
+## Endereços
+
+O site roda no Worker `sais` (`sais.soprana-dev.workers.dev`). O endereço oficial e divulgado é `https://sais.pages.dev`, um projeto do Cloudflare Pages que só repassa tudo ao Worker (criado porque o curso pede `.pages.dev`). Canonical, sitemap e imagem de prévia usam o `pages.dev`. O Worker aceita envios do formulário vindos dos dois endereços (`HOSTS_EXTRAS` em `src/contato.js`). Se o Worker for renomeado ou apagado, o `pages.dev` para junto.
+
 ## Cache
 
 `css/*` e `js/*` são sempre revalidados (`no-cache` no `_headers`), para uma mudança de visual aparecer na hora. Fontes e imagens ficam em cache por 7 dias.
@@ -49,5 +53,5 @@ Proteções do envio: campo-isca anti-robô, checagem de que o pedido vem do pr�
 ## Antes de divulgar
 
 - Apagar no Resend a chave de teste antiga (`Onboarding`).
-- Quando houver domínio próprio: trocar `https://sais.soprana-dev.workers.dev` pelo endereço final em `public/sitemap.xml`, `public/robots.txt` e nas tags `canonical`, `og:url` e `og:image` de `index.html` e `privacidade.html`.
+- Quando houver domínio próprio: trocar `https://sais.pages.dev` pelo endereço final em `public/sitemap.xml`, `public/robots.txt` e nas tags `canonical`, `og:url` e `og:image` de `index.html` e `privacidade.html`.
 - Quando houver domínio próprio: criar também a regra de limite de envios no WAF da Cloudflare (ela não vale para o endereço `workers.dev`).
