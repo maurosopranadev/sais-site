@@ -34,7 +34,7 @@
   var SERVICES = [
     { title: "Consultoria e orientação",
       desc: "Conversamos sobre a sua rotina e identificamos onde a IA realmente ajuda, e também onde ela não ajuda.",
-      ex: "Uma conversa sobre a sua rotina para mapear onde a IA ajuda — e onde ela não ajuda. Você sai com um caminho claro, não com uma lista de compras.",
+      ex: "Uma conversa sobre a sua rotina para mapear onde a IA ajuda — e onde ela não ajuda. A ideia é que você saia com um caminho mais claro, não com uma lista de compras.",
       foot: "Ponto de partida de qualquer projeto",
       tipo: "Não sei por onde começar" },
     { title: "Escolha e uso de ferramentas",
