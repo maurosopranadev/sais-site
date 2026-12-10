@@ -89,7 +89,7 @@ h3{font-size:20px}
   background:rgba(3,10,38,.78);border:1px solid var(--line);border-radius:999px;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   box-shadow:0 18px 50px rgba(0,0,0,.55);
-  max-width:calc(100vw - 20px);
+  width:max-content;max-width:calc(100vw - 20px);
 }
 .pill-nav a,.pill-nav button{
   display:inline-flex;align-items:center;min-height:40px;padding:8px 15px;
@@ -531,7 +531,7 @@ body.noanim .reveal{opacity:1;transform:none;transition:none}
   .rung{min-height:0}
   .field-row,.term-cols{grid-template-columns:1fr}
   .pill-nav{bottom:12px;padding:5px;gap:2px}
-  .pill-nav a,.pill-nav button{padding:8px 11px;font-size:12.5px;min-height:44px}
+  .pill-nav a,.pill-nav button{padding:8px 9px;font-size:12.5px;min-height:44px}
   .pill-nav .hide-mobile{display:none}
   .pill-nav .only-mobile{display:inline-flex}
   .menu-sheet{bottom:70px}

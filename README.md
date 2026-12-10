@@ -49,5 +49,5 @@ Proteções do envio: campo-isca anti-robô, checagem de que o pedido vem do pr�
 ## Antes de divulgar
 
 - Apagar no Resend a chave de teste antiga (`Onboarding`).
-- Criar `sitemap.xml`, o `canonical` e as tags `og:url` e `og:image` quando o endereço final estiver definido.
+- Quando houver domínio próprio: trocar `https://sais.soprana-dev.workers.dev` pelo endereço final em `public/sitemap.xml`, `public/robots.txt` e nas tags `canonical`, `og:url` e `og:image` de `index.html` e `privacidade.html`.
 - Quando houver domínio próprio: criar também a regra de limite de envios no WAF da Cloudflare (ela não vale para o endereço `workers.dev`).
