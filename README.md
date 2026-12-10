@@ -5,9 +5,7 @@ Landing page, política de privacidade e página 404 da Soprana AI Solutions. Re
 ## Estrutura
 
 ```
-wrangler.jsonc       configuração do Worker (nome, pasta pública, rota /api/*)
-src/worker.js        ponto de entrada: /api/contato vai para o formulário, o resto para public/
-src/contato.js       formulário antigo (Worker + Resend); sai depois de validar o novo
+wrangler.jsonc       configuração do Worker (nome e pasta pública; só serve arquivos, sem código de servidor)
 supabase/            banco e Edge Function do formulário (migrações SQL, função `contato`, config)
 public/              tudo o que vai ao ar
   index.html         página principal (HTML puro, sem framework)
@@ -26,7 +24,7 @@ public/              tudo o que vai ao ar
 
 O `_headers` define uma política de segurança (CSP) que só aceita script do próprio site. Por isso o JavaScript fica em `js/app.js`, nunca inline no HTML. Se um dia entrar fonte, imagem ou script de outro domínio, a CSP precisa ser ajustada.
 
-Só o conteúdo de `public/` é publicado. Código do servidor e documentação ficam fora.
+Só o conteúdo de `public/` é publicado. O código do servidor (função e banco) fica em `supabase/` e é publicado no Supabase, não na Cloudflare.
 
 ## Ver no computador
 
@@ -57,6 +55,6 @@ O site roda no Worker `sais` (`sais.soprana-dev.workers.dev`). O endereço ofici
 
 ## Antes de divulgar
 
-- Apagar no Resend a chave de teste antiga (`Onboarding`).
+- Apagar no painel da Cloudflare (Worker `sais`, Variables and Secrets) `RESEND_API_KEY` e `DESTINO_EMAIL`, que não são mais usados lá.
 - Quando houver domínio próprio: trocar `https://sais.pages.dev` pelo endereço final em `public/sitemap.xml`, `public/robots.txt` e nas tags `canonical`, `og:url` e `og:image` de `index.html` e `privacidade.html`.
 - Quando houver domínio próprio: criar também a regra de limite de envios no WAF da Cloudflare (ela não vale para o endereço `workers.dev`).
