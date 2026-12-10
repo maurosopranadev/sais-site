@@ -58,3 +58,7 @@ O site roda no Worker `sais` (`sais.soprana-dev.workers.dev`). O endereço ofici
 - Apagar no painel da Cloudflare (Worker `sais`, Variables and Secrets) `RESEND_API_KEY` e `DESTINO_EMAIL`, que não são mais usados lá.
 - Quando houver domínio próprio: trocar `https://sais.pages.dev` pelo endereço final em `public/sitemap.xml`, `public/robots.txt` e nas tags `canonical`, `og:url` e `og:image` de `index.html` e `privacidade.html`.
 - Quando houver domínio próprio: criar também a regra de limite de envios no WAF da Cloudflare (ela não vale para o endereço `workers.dev`).
+
+## Licença
+
+Todos os direitos reservados. O código e o conteúdo estão públicos para consulta, não para reutilização. Veja o arquivo [LICENSE](LICENSE).
