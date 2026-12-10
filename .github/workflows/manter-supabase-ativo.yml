@@ -1,0 +1,19 @@
+# Evita que o plano grátis do Supabase pause o projeto por inatividade
+# (sem projeto ativo, o formulário do site para de funcionar).
+# Chama a função "ping" uma vez por dia. Não usa segredos: a função não recebe nem devolve dados.
+name: Manter Supabase ativo
+
+on:
+  schedule:
+    - cron: '23 9 * * *' # todo dia, 09:23 UTC
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Chamar a função ping
+        run: curl --fail --silent --show-error --retry 3 --retry-delay 10 --max-time 30 https://klqpjgifvjuomxqaitbn.supabase.co/functions/v1/ping

@@ -43,7 +43,7 @@ O formulário abre em um modal. O navegador chama direto a Edge Function `contat
 - **Limite de envios:** contado no próprio banco (função `consumir_limite`, atômica): 3 por minuto e 10 por hora por pessoa, mais 80 por dia no total, para proteger o plano gratuito do Resend. O IP vira um código (HMAC com segredo); o IP em si não é gravado.
 - **Validação:** o servidor decide. Telefone pela biblioteca `libphonenumber-js` (Brasil como padrão, exterior aceito, gravado em formato E.164); e-mail com formato e checagem de domínio. É preciso informar telefone ou e-mail; marcando "prefiro não informar telefone", o e-mail é obrigatório.
 - **Outros:** campo-isca anti-robô, checagem de origem (CORS e `Origin`), limite de tamanho e retenção de 1 mês (`dados_expiram_em`).
-- Limitação do plano gratuito do Supabase: o projeto pausa por inatividade e, pausado, o formulário para.
+- Plano gratuito do Supabase: o projeto pausa com pouca atividade no banco em 7 dias e, pausado, o formulário para. Para evitar, a função `ping` faz uma consulta mínima e uma rotina do GitHub (`.github/workflows/manter-supabase-ativo.yml`) a chama todo dia. Se o Supabase avisar por e-mail que vai pausar, abra o painel uma vez para reativar.
 
 ## Endereços
 
