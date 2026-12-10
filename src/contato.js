@@ -16,6 +16,9 @@ const TIPOS = [
 const LIMITES = { nome: 100, email: 254, telefone: 25, tipo: 80, mensagem: 2000, origem: 200 };
 const TAMANHO_MAXIMO = 8 * 1024;
 
+// Endereços extras que podem enviar o formulário (cópia do site em pages.dev, usada para o curso).
+const HOSTS_EXTRAS = ['sais.pages.dev'];
+
 const json = (status, corpo) =>
   new Response(JSON.stringify(corpo), {
     status,
@@ -44,7 +47,8 @@ export async function tratarContato(request, env) {
   if (origem) {
     let mesmoSite = false;
     try {
-      mesmoSite = new URL(origem).host === new URL(request.url).host;
+      const hostOrigem = new URL(origem).host;
+      mesmoSite = hostOrigem === new URL(request.url).host || HOSTS_EXTRAS.includes(hostOrigem);
     } catch {
       mesmoSite = false; // Origin "null" ou inválido
     }
