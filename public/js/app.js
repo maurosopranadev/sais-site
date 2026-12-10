@@ -499,6 +499,27 @@
   }
   function emailOk(v) { return v.length <= 254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v); }
 
+  /* Erros de digitação comuns no e-mail. Final claramente errado bloqueia; provedor parecido pergunta uma vez. */
+  var TLD_ERRADO = { con: "com", comm: "com", coom: "com", ocm: "com", cmo: "com", vom: "com", xom: "com" };
+  var DOMINIO_PARECIDO = {
+    "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmal.com": "gmail.com", "gnail.com": "gmail.com",
+    "gamil.com": "gmail.com", "gmail.com.br": "gmail.com", "hotmal.com": "hotmail.com", "hotmai.com": "hotmail.com",
+    "hotnail.com": "hotmail.com", "outlok.com": "outlook.com", "outloook.com": "outlook.com",
+    "yaho.com": "yahoo.com", "yahooo.com": "yahoo.com", "icoud.com": "icloud.com", "iclod.com": "icloud.com"
+  };
+  var emailJaAvisado = "";
+  function erroDeDigitacaoEmail(v) {
+    var dom = v.slice(v.lastIndexOf("@") + 1).toLowerCase();
+    var tld = dom.slice(dom.lastIndexOf(".") + 1);
+    if (TLD_ERRADO[tld]) {
+      return { duro: true, msg: "O final \"." + tld + "\" do e-mail parece um erro de digitação. Quis dizer \"" + dom.slice(0, dom.lastIndexOf(".") + 1) + TLD_ERRADO[tld] + "\"?" };
+    }
+    if (DOMINIO_PARECIDO[dom] && emailJaAvisado !== v) {
+      return { duro: false, msg: "Você quis dizer \"" + v.slice(0, v.lastIndexOf("@") + 1) + DOMINIO_PARECIDO[dom] + "\"? Se o e-mail está certo, é só clicar em Continuar de novo." };
+    }
+    return null;
+  }
+
   function validarEtapa1() {
     var nome = document.getElementById("f-nome").value.trim();
     var email = emailInp.value.trim();
@@ -506,6 +527,11 @@
     var msg = "";
     if (nome.length < 2) msg = "Preencha o seu nome.";
     else if (email && !emailOk(email)) msg = "Esse e-mail não parece válido. Confira se há erro de digitação.";
+    else if (email && erroDeDigitacaoEmail(email)) {
+      var er = erroDeDigitacaoEmail(email);
+      msg = er.msg;
+      if (!er.duro) emailJaAvisado = email;
+    }
     else if (tel === null) msg = ehBR()
       ? "Esse telefone não parece válido. Use o DDD e o número, por exemplo (77) 98133-0190."
       : "Esse telefone não parece válido. Confira o país e o número.";
